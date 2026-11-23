@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éléphants et braconniers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clair, guidé, ludique pour des élèves de seconde
+   IDEA: une réserve de savane vue à la jumelle, avec un carnet de terrain à côté
+   PICTURE: la savane animée avec le troupeau, les tirs des braconniers, les naissances
+   COLOUR and TYPE: sable/ocre dominant, brun terre, orange coucher de soleil pour les sans défenses; Lexend
+   LAYOUT: savane + réglages en haut, courbes dessous, tableau et notes prof en bas */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6ead2,#1b140d);--card:light-dark(#fffaf0,#261c13);--ink:light-dark(#33240f,#f3e6cf);--soft:light-dark(#7a6548,#bba88a);
+--line:light-dark(#e2cfa9,#3d2f20);--acc:light-dark(#c9531f,#f08a4b);--tusk:light-dark(#7d7a76,#a9a6a1);--blue:light-dark(#2f6f8f,#6fb2d3);
+--sky1:light-dark(#f7c98b,#0e1a33);--sky2:light-dark(#fbe7c4,#283a5c);--g1:light-dark(#d9b56f,#3b3220);--g2:light-dark(#c39548,#2a2316);--tree:light-dark(#5b4a2c,#120e08);--sun:light-dark(#f4a340,#e8e2c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,2.5vw,32px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:0 0 8px}.lede{color:var(--soft);max-width:70ch}
+.ctx{margin-top:14px}.ctx p{max-width:95ch}.q{font-weight:700;color:var(--acc);margin-top:6px}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sav{position:relative;border-radius:14px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.sav canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.pill{background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.pill b{font-size:17px}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;background:color-mix(in srgb,var(--card) 85%,transparent);border-radius:10px;padding:6px 10px;pointer-events:none}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.ctrl label{display:block;font-weight:500;font-size:15px;margin-top:12px}
+.ctrl label span{float:right;font-weight:700;color:var(--acc);font-size:17px}
+.ctrl small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+input[type=range]{width:100%;height:30px;accent-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+button.b{font:inherit;font-weight:700;font-size:15px;min-height:46px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;padding:6px 10px}
+button.b.main{background:var(--acc);border-color:var(--acc);color:#fff;grid-column:1/-1;font-size:17px}
+button.b:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+.msg{min-height:24px;margin-top:10px;font-weight:500;color:var(--acc)}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.s{min-height:220px}
+.runs{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--soft)}
+.runs .cur{color:var(--ink);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;background:var(--bg);position:sticky;top:0}
+.tbl{max-height:300px;overflow:auto}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:8px 0}
+details li{margin-bottom:6px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+a{color:var(--blue)}
+@media(max-width:900px){.top,.charts,.row2{grid-template-columns:minmax(0,1fr)}.sav{min-height:330px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Éléphants et braconniers</h1>
+<p class="lede">Simule l'évolution d'un troupeau d'éléphantes au fil des générations. Les braconniers ne tuent que les éléphantes qui ont des défenses. Le hasard (sécheresse, maladie) peut tuer n'importe laquelle. Qui survit et transmet son caractère ?</p>
+
+<div class="card ctx">
+  <h2>Le contexte : les éléphants de Gorongosa</h2>
+  <p><b>Gorongosa</b> est un parc national situé au centre du <b>Mozambique</b>, un pays du sud-est de l'Afrique, au bord de l'océan Indien. Au début des années 1970, environ 2 500 éléphants y vivaient.</p>
+  <p>De 1977 à 1992, le Mozambique a connu une <b>guerre civile</b>. Les combattants ont massacré les éléphants pour vendre leur <b>ivoire</b>, c'est-à-dire leurs défenses, et acheter des armes. Environ 90 % des éléphants du parc ont été tués.</p>
+  <p>Les défenses sont des dents (des incisives) très allongées, qui servent à creuser, à arracher l'écorce et à se défendre. Avant la guerre, environ <b>18 %</b> des femelles naissaient naturellement sans défenses. Après la guerre, les scientifiques ont constaté qu'environ <b>51 %</b> des femelles en étaient dépourvues.</p>
+  <p class="q">Problème : comment expliquer que la proportion d'éléphantes sans défenses ait autant augmenté ? Est-ce dû au braconnage (sélection), au hasard (dérive génétique), ou aux deux ? Utilise la simulation ci-dessous pour tester ces hypothèses.</p>
+</div>
+
+<div class="top">
+  <div class="sav" id="sav">
+    <canvas id="cv" aria-label="Savane avec le troupeau d'éléphantes"></canvas>
+    <div class="hud" aria-live="polite">
+      <div class="pill">Génération <b id="hG">0</b></div>
+      <div class="pill"><b id="hN">0</b> éléphantes</div>
+      <div class="pill"><span class="dot" style="background:var(--acc)"></span><b id="hP">0 %</b> sans défenses</div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--tusk)"></span>avec défenses</span>
+      <span><span class="dot" style="background:var(--acc)"></span>sans défenses</span>
+      <span><span class="dot" style="background:#d62828"></span>tuée par un braconnier</span>
+      <span><span class="dot" style="background:#555"></span>morte par hasard</span>
+    </div>
+  </div>
+
+  <div class="card ctrl">
+    <h2>Scénarios prêts à l'emploi</h2>
+    <div class="chips" id="presets"></div>
+
+    <label for="sN">Nombre d'éléphantes au départ <span id="vN"></span></label>
+    <input type="range" id="sN" min="10" max="400" step="10" value="100">
+    <label for="sP">Sans défenses au départ <span id="vP"></span></label>
+    <input type="range" id="sP" min="0" max="100" step="1" value="18">
+    <label for="sB">Braconnage <span id="vB"></span></label>
+    <input type="range" id="sB" min="0" max="90" step="5" value="50">
+    <small>Probabilité qu'une éléphante <b>avec défenses</b> soit tuée à chaque génération.</small>
+    <label for="sH">Mortalité due au hasard <span id="vH"></span></label>
+    <input type="range" id="sH" min="0" max="80" step="5" value="10">
+    <small>Probabilité que <b>n'importe quelle</b> éléphante meure (sécheresse, maladie…).</small>
+    <label for="sG">Nombre de générations <span id="vG"></span></label>
+    <input type="range" id="sG" min="5" max="30" step="1" value="10">
+
+    <label class="check"><input type="checkbox" id="fast"> Mode rapide (sans animation)</label>
+    <div class="btns">
+      <button class="b main" id="bRun">▶ Lancer la simulation</button>
+      <button class="b" id="bStep">+1 génération</button>
+      <button class="b" id="bNew">↺ Nouveau troupeau</button>
+      <button class="b" id="bTen">10 essais d'un coup</button>
+      <button class="b" id="bClear">Effacer les courbes</button>
+    </div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap charts">
+  <div class="card">
+    <h2>Part des éléphantes sans défenses (%)</h2>
+    <div class="fig"><svg id="c1" role="img" aria-label="Courbe du pourcentage d'éléphantes sans défenses"></svg></div>
+    <div class="runs" id="runs"></div>
+  </div>
+  <div class="card">
+    <h2>Effectif du troupeau</h2>
+    <div class="fig s"><svg id="c2" role="img" aria-label="Courbe de l'effectif"></svg></div>
+    <p style="font-size:13px;color:var(--soft);margin-top:8px">Chaque essai garde sa couleur, ce qui permet de comparer plusieurs simulations sur le même graphique. L'essai en cours est en trait épais.</p>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap row2">
+  <div class="card">
+    <h2>Résultats de l'essai en cours</h2>
+    <div class="tbl scroll"><table><thead><tr><th>Génération</th><th>Effectif</th><th>Avec défenses</th><th>Sans défenses</th><th>% sans défenses</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="btns"><button class="b" id="bCopy" style="grid-column:1/-1">Copier toutes les données pour le tableur</button></div>
+    <div class="msg" id="cmsg" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h2>Comment fonctionne le modèle ?</h2>
+    <p>À chaque génération :</p>
+    <ol>
+      <li><b>Braconnage.</b> Chaque éléphante avec défenses risque d'être tuée selon le réglage « Braconnage ». Les éléphantes sans défenses sont épargnées.</li>
+      <li><b>Hasard.</b> Chaque survivante peut encore mourir, quel que soit son caractère.</li>
+      <li><b>Naissances.</b> Le troupeau se reconstitue sans dépasser l'effectif de départ, et chaque survivante a au plus un petit. Chaque petit a le même caractère que sa mère, tirée au hasard parmi les survivantes.</li>
+    </ol>
+    <details><summary>Pistes de questions pour les élèves</summary><ul>
+      <li>Lance le scénario « Témoin ». Comment évolue la part d'éléphantes sans défenses ?</li>
+      <li>Lance « Gorongosa ». Que se passe-t-il ? Pourquoi ?</li>
+      <li>Avec « Hasard seul, petit troupeau », lance « 10 essais d'un coup ». Les courbes sont-elles identiques ? Recommence avec un grand troupeau. Que conclure ?</li>
+      <li>Le braconnage a-t-il créé le caractère « sans défenses » ? Justifie avec le modèle (essaie 0 % au départ).</li>
+      <li>À Gorongosa, les femelles sans défenses sont passées d'environ 18,5 % à environ 51 % en 28 ans. Quel(s) réglage(s) reproduisent ce résultat ?</li>
+    </ul></details>
+    <details><summary>Notes pour l'enseignant</summary><ul>
+      <li>Le modèle simplifie l'hérédité : le caractère est transmis par la mère. En réalité, l'absence de défenses chez ces éléphantes est liée au chromosome X (dominante, létale chez les mâles, d'où des femelles seules concernées). Ce n'est pas un gène à deux allèles simple.</li>
+      <li>Une « génération » du modèle comprime le temps : à Gorongosa, l'essentiel du changement s'est fait en une à deux générations d'éléphants, par une survie très inégale.</li>
+      <li>Les chercheurs (Campbell-Staton et al., <i>Science</i>, 2021) ont fait la même démarche. Avec une survie égale des deux types, leur simulation ne dépassait presque jamais 30 % de femelles sans défenses, donc le hasard seul n'explique pas les observations.</li>
+      <li>Inspiré du modèle « Éléphants d'Afrique » d'Edu'Modèles, avec des réglages simplifiés.</li>
+    </ul></details>
+  </div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={N:$('sN'),P:$('sP'),B:$('sB'),H:$('sH'),G:$('sG')};
+const PRE=[
+ {n:'Témoin : pas de braconnage',v:{N:100,P:18,B:0,H:10,G:10}},
+ {n:'Gorongosa : braconnage intense',v:{N:200,P:18,B:60,H:10,G:10}},
+ {n:'Hasard seul, petit troupeau',v:{N:20,P:50,B:0,H:40,G:20}},
+ {n:'Hasard seul, grand troupeau',v:{N:400,P:50,B:0,H:40,G:20}}];
+const COLS=['#c9531f','#2f6f8f','#7a4fa0','#2e8b57','#b8860b','#c0392b','#4a6fa5','#8e5b3a','#3a8f8f','#a0446e','#6b8e23','#d4a017'];
+let pop=[],gen=0,runs=[],busy=false,uid=0,runCount=0;
+const val=k=>+S[k].value;
+const P=()=>({N:val('N'),p0:val('P')/100,b:val('B')/100,h:val('H')/100,G:val('G')});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function showVals(){$('vN').textContent=val('N');$('vP').textContent=val('P')+' %';$('vB').textContent=val('B')+' %';$('vH').textContent=val('H')+' %';$('vG').textContent=val('G');}
+$('presets').innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}">${p.n}</button>`).join('');
+
+function mkEle(t,x,y,now){return {id:uid++,t,x,y,vx:(Math.random()-.5)*.012,born:now||0,die:0,cause:''};}
+function newPop(){
+ const p=P();const nt=Math.round(p.N*p.p0);pop=[];
+ for(let i=0;i<p.N;i++)pop.push(mkEle(i<nt,Math.random()*.94+.03,.45+Math.random()*.5,0));
+ gen=0;runCount++;
+ runs.push({label:`Essai ${runCount} : ${p.N} éléph., ${val('P')} % au départ, braconnage ${val('B')} %, hasard ${val('H')} %`,col:COLS[(runCount-1)%COLS.length],h:[rec()]});
+ if(runs.length>12)runs.shift();
+ $('msg').textContent='';refresh();
+}
+function rec(){const n=pop.length,s=pop.filter(e=>e.t).length;return {g:gen,n,s,a:n-s,pc:n?100*s/n:0};}
+function cur(){return runs[runs.length-1];}
+
+function kill(p){
+ const dead=[],surv=[];
+ for(const e of pop){
+  if(!e.t&&Math.random()<p.b){e.cause='b';dead.push(e);}
+  else if(Math.random()<p.h){e.cause='h';dead.push(e);}
+  else surv.push(e);}
+ return {dead,surv};
+}
+function births(surv,K,now){
+ const nb=Math.min(K-surv.length,surv.length),babies=[];
+ for(let i=0;i<nb;i++){const m=surv[Math.floor(Math.random()*surv.length)];
+  babies.push(mkEle(m.t,Math.min(.97,Math.max(.03,m.x+(Math.random()-.5)*.08)),Math.min(.95,Math.max(.45,m.y+(Math.random()-.5)*.06)),now));}
+ return babies;
+}
+function status(){
+ const r=rec();
+ if(r.n===0)return `Le troupeau a disparu à la génération ${gen}.`;
+ if(r.s===0&&cur().h[0].s>0)return `Le caractère « sans défenses » a disparu du troupeau.`;
+ if(r.a===0&&cur().h[0].a>0)return `Toutes les éléphantes sont maintenant sans défenses.`;
+ return '';
+}
+async function step(anim){
+ if(!pop.length)return false;
+ const p=P(),K=cur().h[0].n,{dead,surv}=kill(p);
+ if(anim){
+  const t=performance.now();dead.forEach(e=>e.die=t);await sleep(900);
+ }
+ pop=surv;const babies=births(surv,K,anim?performance.now():0);pop=pop.concat(babies);
+ gen++;cur().h.push(rec());refresh();
+ if(anim)await sleep(500);
+ const m=status();if(m){$('msg').textContent=m;}
+ return pop.length>0;
+}
+function lock(v){busy=v;['bRun','bStep','bNew','bTen','bClear'].forEach(i=>$(i).disabled=v);document.querySelectorAll('.chip').forEach(c=>c.disabled=v);}
+async function run(){
+ if(busy)return;lock(true);
+ if(gen>=val('G')||!pop.length)newPop();
+ const fast=$('fast').checked;
+ while(gen<val('G')){if(!(await step(!fast)))break;if(fast)await sleep(0);}
+ lock(false);
+}
+async function oneStep(){if(busy)return;lock(true);if(!pop.length)newPop();await step(!$('fast').checked);lock(false);}
+function ten(){
+ if(busy)return;
+ for(let k=0;k<10;k++){newPop();while(gen<val('G')){const p=P(),K=cur().h[0].n,{surv}=kill(p);pop=surv.concat(births(surv,K,0));gen++;cur().h.push(rec());if(!pop.length)break;}}
+ pop.forEach(e=>{e.born=0;e.die=0;});
+ $('msg').textContent='10 essais terminés : compare les courbes.';refresh();
+}
+
+/* ---------- savane ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,css={};
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+function readCss(){['sky1','sky2','g1','g2','tree','sun','acc','tusk'].forEach(k=>{probe.style.color='var(--'+k+')';css[k]=getComputedStyle(probe).color||'#888';});}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);}
+const roS=new ResizeObserver(size);roS.observe($('sav'));
+const moT=new MutationObserver(readCss);moT.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readCss);
+function tree(x,y,s){cx.fillStyle=css.tree;cx.fillRect(x-s*.04,y-s*.6,s*.08,s*.6);cx.beginPath();cx.ellipse(x,y-s*.65,s*.55,s*.12,0,0,7);cx.fill();cx.beginPath();cx.ellipse(x+s*.1,y-s*.75,s*.35,s*.09,0,0,7);cx.fill();}
+function bg(){
+ const hz=H*.42;let g=cx.createLinearGradient(0,0,0,hz);g.addColorStop(0,css.sky1);g.addColorStop(1,css.sky2);cx.fillStyle=g;cx.fillRect(0,0,W,hz);
+ cx.fillStyle=css.sun;cx.beginPath();cx.arc(W*.82,hz*.45,Math.min(W,H)*.06,0,7);cx.fill();
+ g=cx.createLinearGradient(0,hz,0,H);g.addColorStop(0,css.g1);g.addColorStop(1,css.g2);cx.fillStyle=g;cx.fillRect(0,hz,W,H-hz);
+ tree(W*.12,hz+6,H*.32);tree(W*.55,hz+3,H*.22);tree(W*.9,hz+8,H*.28);
+}
+function ele(e,s,now){
+ let a=1,sc=1;
+ if(e.born){const k=(now-e.born)/500;if(k<1)sc=Math.max(.05,k);else e.born=0;}
+ if(e.die){const k=(now-e.die)/900;a=Math.max(0,1-k*.85);}
+ const x=e.x*W,y=e.y*H,f=e.vx<0?-1:1;
+ cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.scale(f*s*sc,s*sc);
+ cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(0,0,.55,.08,0,0,7);cx.fill();
+ const col=e.t?css.acc:css.tusk;cx.fillStyle=col;cx.strokeStyle=col;
+ cx.fillRect(-.38,-.4,.13,.4);cx.fillRect(-.12,-.4,.13,.4);cx.fillRect(.12,-.4,.13,.4);cx.fillRect(.3,-.4,.12,.4);
+ cx.beginPath();cx.ellipse(0,-.5,.5,.3,0,0,7);cx.fill();
+ cx.beginPath();cx.arc(.5,-.6,.22,0,7);cx.fill();
+ cx.lineWidth=.11;cx.lineCap='round';cx.beginPath();cx.moveTo(.66,-.55);cx.quadraticCurveTo(.82,-.35,.76,-.08);cx.stroke();
+ cx.fillStyle='rgba(0,0,0,.15)';cx.beginPath();cx.ellipse(.38,-.6,.13,.2,0,0,7);cx.fill();
+ if(!e.t){cx.strokeStyle='#fffaf0';cx.lineWidth=.07;cx.beginPath();cx.moveTo(.6,-.48);cx.quadraticCurveTo(.78,-.38,.9,-.44);cx.stroke();}
+ cx.restore();
+ if(e.die){
+  cx.save();cx.globalAlpha=Math.min(1,a+.3);const r=s*.55;
+  if(e.cause==='b'){cx.strokeStyle='#d62828';cx.lineWidth=2;cx.beginPath();cx.arc(x,y-s*.45,r,0,7);cx.moveTo(x-r*1.3,y-s*.45);cx.lineTo(x+r*1.3,y-s*.45);cx.moveTo(x,y-s*.45-r*1.3);cx.lineTo(x,y-s*.45+r*1.3);cx.stroke();}
+  else{cx.strokeStyle='#444';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-r*.6,y-s*.45-r*.6);cx.lineTo(x+r*.6,y-s*.45+r*.6);cx.moveTo(x+r*.6,y-s*.45-r*.6);cx.lineTo(x-r*.6,y-s*.45+r*.6);cx.stroke();}
+  cx.restore();}
+}
+let last=performance.now();
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function frame(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(W&&H)try{
+  bg();
+  const n=Math.max(pop.length,1),base=Math.max(9,Math.min(42,Math.sqrt(W*H*.55/n)*.62));
+  const list=[...pop].sort((a,b)=>a.y-b.y);
+  for(const e of list){
+   if(!still.matches&&!e.die){e.x+=e.vx*dt;if(e.x<.03||e.x>.97){e.vx*=-1;e.x=Math.min(.97,Math.max(.03,e.x));}if(Math.random()<.002)e.vx=(Math.random()-.5)*.012;}
+   ele(e,base*(.6+.55*(e.y-.45)/.5),now);}
+ }catch(err){console.error(err);}
+ requestAnimationFrame(frame);
+}
+
+/* ---------- graphiques ---------- */
+function chart(svg,key,yMax,unit){
+ const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
+ const sm=w<520,L=sm?34:44,R=12,T=12,B=34,xm=Math.max(val('G'),...runs.map(r=>r.h.length-1),1);
+ const X=g=>L+(w-L-R)*g/xm,Y=v=>T+(h-T-B)*(1-v/yMax);
+ let o='';const ys=[0,.25,.5,.75,1].map(k=>k*yMax);
+ for(const v of ys)o+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${Math.round(v)}${unit}</text>`;
+ const stepx=xm>15?5:xm>8?2:1;
+ for(let g=0;g<=xm;g+=stepx)o+=`<text x="${X(g)}" y="${h-B+18}" text-anchor="middle" font-size="12" fill="var(--soft)">${g}</text>`;
+ o+=`<text x="${(L+w-R)/2}" y="${h-3}" text-anchor="middle" font-size="12" fill="var(--soft)">générations</text>`;
+ runs.forEach((r,i)=>{const c=i===runs.length-1;
+  o+=`<polyline fill="none" stroke="${r.col}" stroke-width="${c?3.2:1.6}" stroke-opacity="${c?1:.6}" stroke-linejoin="round" points="${r.h.map(d=>X(d.g)+','+Y(d[key])).join(' ')}"/>`;
+  if(c){const d=r.h[r.h.length-1];o+=`<circle cx="${X(d.g)}" cy="${Y(d[key])}" r="4.5" fill="${r.col}"/>`;}});
+ svg.innerHTML=o;
+}
+function drawCharts(){chart($('c1'),'pc',100,sval());const m=Math.max(10,...runs.flatMap(r=>r.h.map(d=>d.n)));chart($('c2'),'n',Math.ceil(m/10)*10,'');}
+function sval(){return $('c1').clientWidth<520?'':' %';}
+const roC=new ResizeObserver(drawCharts);roC.observe($('c1'));roC.observe($('c2'));
+
+function refresh(){
+ const r=rec();$('hG').textContent=gen;$('hN').textContent=r.n;$('hP').textContent=Math.round(r.pc)+' %';
+ $('runs').innerHTML=runs.map((x,i)=>`<span class="${i===runs.length-1?'cur':''}"><span class="dot" style="background:${x.col}"></span>${x.label}</span>`).join('');
+ $('tb').innerHTML=cur()?cur().h.map(d=>`<tr><td>${d.g}</td><td>${d.n}</td><td>${d.a}</td><td>${d.s}</td><td>${d.pc.toFixed(1).replace('.',',')} %</td></tr>`).join(''):'';
+ drawCharts();
+}
+
+/* ---------- événements ---------- */
+for(const k in S)S[k].addEventListener('input',()=>{showVals();if((k==='N'||k==='P')&&!busy){if(gen===0){runs.pop();runCount--;newPop();}else $('msg').textContent='Ce réglage s\'appliquera au prochain « Nouveau troupeau ».';}else drawCharts();});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;const v=PRE[b.dataset.i].v;for(const k in v)S[k].value=v[k];showVals();newPop();});
+$('bRun').onclick=run;$('bStep').onclick=oneStep;$('bNew').onclick=()=>{if(!busy)newPop();};$('bTen').onclick=ten;
+$('bClear').onclick=()=>{if(busy)return;runs=[];runCount=0;newPop();};
+$('bCopy').onclick=async()=>{
+ const mx=Math.max(...runs.map(r=>r.h.length));let head=['Génération'];runs.forEach(r=>{const n=r.label.split(' :')[0];head.push(n+' effectif',n+' % sans défenses');});
+ const rows=[head.join('\t')];
+ for(let g=0;g<mx;g++){const l=[g];runs.forEach(r=>{const d=r.h[g];l.push(d?d.n:'',d?d.pc.toFixed(1).replace('.',','):'');});rows.push(l.join('\t'));}
+ try{await navigator.clipboard.writeText(rows.join('\n'));$('cmsg').textContent='Données copiées : colle-les dans le tableur (Ctrl+V).';}
+ catch(err){$('cmsg').textContent='La copie a été refusée par le navigateur. Sélectionne le tableau à la main.';}
+};
+
+readCss();showVals();newPop();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
