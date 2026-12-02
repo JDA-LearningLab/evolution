@@ -178,13 +178,11 @@ a{color:var(--blue)}
 const $=id=>document.getElementById(id);
 const S={N:$('sN'),P:$('sP'),B:$('sB'),H:$('sH'),S:$('sS'),G:$('sG')};
 const PRE=[
- {n:'Témoin : ni braconnage ni sélection',v:{N:100,P:18,B:0,H:10,S:0,G:10}},
- {n:'Sélection naturelle (sans braconnage)',v:{N:200,P:18,B:0,H:10,S:20,G:15}},
- {n:'Gorongosa : braconnage intense',v:{N:200,P:18,B:60,H:10,S:0,G:10}},
- {n:'Braconnage + sélection naturelle',v:{N:200,P:18,B:60,H:10,S:15,G:10}},
- {n:'Hasard seul, petit troupeau',v:{N:20,P:50,B:0,H:40,S:0,G:20}},
- {n:'Hasard seul, grand troupeau',v:{N:400,P:50,B:0,H:40,S:0,G:20}},
- {n:'Parc national : effet fondateur',v:{N:10,P:60,B:0,H:10,S:10,G:20}}];
+ {n:'1. La savane sans braconniers',v:{N:200,P:18,B:0,H:10,S:20,G:15}},
+ {n:'2. Gorongosa : la guerre et le braconnage',v:{N:200,P:18,B:60,H:10,S:0,G:2}},
+ {n:'3. Le braconnage crée-t-il le caractère ?',v:{N:200,P:0,B:90,H:10,S:0,G:10}},
+ {n:'4a. Hasard seul : petit troupeau',v:{N:20,P:50,B:0,H:40,S:0,G:20}},
+ {n:'4b. Hasard seul : grand troupeau',v:{N:400,P:50,B:0,H:40,S:0,G:20}}];
 const COLS=['#c9531f','#2f6f8f','#7a4fa0','#2e8b57','#b8860b','#c0392b','#4a6fa5','#8e5b3a','#3a8f8f','#a0446e','#6b8e23','#d4a017'];
 let pop=[],gen=0,runs=[],busy=false,uid=0,runCount=0;
 const val=k=>+S[k].value;
