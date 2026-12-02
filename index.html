@@ -118,7 +118,7 @@ a{color:var(--blue)}
     <input type="range" id="sS" min="0" max="50" step="5" value="0">
     <small>Probabilité qu'une éléphante <b>sans défenses</b> meure parce qu'elle se nourrit et se défend moins bien dans le milieu naturel.</small>
     <label for="sG">Nombre de générations <span id="vG"></span></label>
-    <input type="range" id="sG" min="5" max="30" step="1" value="10">
+    <input type="range" id="sG" min="1" max="30" step="1" value="10">
 
     <label class="check"><input type="checkbox" id="fast"> Mode rapide (sans animation)</label>
     <div class="btns">
@@ -180,7 +180,7 @@ const S={N:$('sN'),P:$('sP'),B:$('sB'),H:$('sH'),S:$('sS'),G:$('sG')};
 const PRE=[
  {n:'1. La savane sans braconniers',v:{N:200,P:18,B:0,H:10,S:20,G:15}},
  {n:'2. Gorongosa : la guerre et le braconnage',v:{N:200,P:18,B:60,H:10,S:0,G:2}},
- {n:'3. Le braconnage crée-t-il le caractère ?',v:{N:200,P:0,B:90,H:10,S:0,G:10}},
+ {n:'3. Le braconnage crée-t-il le caractère ?',v:{N:200,P:0,B:40,H:10,S:0,G:10}},
  {n:'4a. Hasard seul : petit troupeau',v:{N:20,P:50,B:0,H:40,S:0,G:20}},
  {n:'4b. Hasard seul : grand troupeau',v:{N:400,P:50,B:0,H:40,S:0,G:20}}];
 const COLS=['#c9531f','#2f6f8f','#7a4fa0','#2e8b57','#b8860b','#c0392b','#4a6fa5','#8e5b3a','#3a8f8f','#a0446e','#6b8e23','#d4a017'];
