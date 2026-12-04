@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f6ead2,#1b140d);--card:light-dark(#fffaf0,#261c13);--ink:light-dark(#33240f,#f3e6cf);--soft:light-dark(#7a6548,#bba88a);
 --line:light-dark(#e2cfa9,#3d2f20);--acc:light-dark(#c9531f,#f08a4b);--tusk:light-dark(#7d7a76,#a9a6a1);--blue:light-dark(#2f6f8f,#6fb2d3);
---sky1:light-dark(#f7c98b,#0e1a33);--sky2:light-dark(#fbe7c4,#283a5c);--g1:light-dark(#d9b56f,#3b3220);--g2:light-dark(#c39548,#2a2316);--tree:light-dark(#5b4a2c,#120e08);--sun:light-dark(#f4a340,#e8e2c8);--poach:light-dark(#2a1d12,#f1e2c4)}
+--sky1:light-dark(#f7c98b,#0e1a33);--sky2:light-dark(#fbe7c4,#283a5c);--g1:light-dark(#d9b56f,#3b3220);--g2:light-dark(#c39548,#2a2316);--tree:light-dark(#5b4a2c,#120e08);--sun:light-dark(#f4a340,#e8e2c8);--poach:light-dark(#2a1d12,#f1e2c4);--sea:light-dark(#dcebf2,#16263a);--sea2:light-dark(#fbe7c4,#283a5c);--land:light-dark(#e8d3a4,#4a3d28);--landline:light-dark(#9a7a45,#c9b083);--moz:light-dark(#f2b48a,#8a4a2a);--grey:light-dark(#8d8984,#a9a6a1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
@@ -26,7 +26,13 @@ h2{font-size:19px;margin:0 0 10px}
 p{margin:0 0 8px}.lede{color:var(--soft);max-width:70ch}
 .ctx .go{margin:14px 0 2px;text-align:center;font-weight:700;font-size:17px;color:var(--acc);border:2px solid var(--acc);border-radius:12px;padding:10px 16px;background:color-mix(in srgb,var(--acc) 9%,transparent);max-width:none}
 .foot{padding-top:0;font-size:13px;color:var(--soft);text-align:center}
-.credit{font-size:14px;font-style:italic;color:var(--soft);margin:2px 0 0}.ctx{margin-top:14px}.ctx p{max-width:95ch}.q{font-weight:700;color:var(--acc);margin-top:6px}
+.credit{font-size:14px;font-style:italic;color:var(--soft);margin:2px 0 0}.ctx{margin-top:14px}
+.ctxgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.ctxfig{display:grid;gap:12px}.ctxfig figure{margin:0}.ctxfig svg{width:100%;height:auto;display:block}
+.ctxfig figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.more{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 14px;background:var(--bg)}
+.more summary{cursor:pointer;font-weight:700;color:var(--acc);padding:8px 0;min-height:44px;display:flex;align-items:center}
+.more p{font-size:15px}.more .src{font-size:13px;color:var(--soft)}.ctx p{max-width:95ch}.q{font-weight:700;color:var(--acc);margin-top:6px}
 .top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .sav{position:relative;border-radius:14px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
@@ -67,20 +73,60 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:8px 0}
 details li{margin-bottom:6px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 a{color:var(--blue)}
-@media(max-width:900px){.top,.row2{grid-template-columns:minmax(0,1fr)}.sav{min-height:330px}}
+@media(max-width:900px){.ctxgrid,.top,.row2{grid-template-columns:minmax(0,1fr)}.sav{min-height:330px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="band"><div class="wrap">
-<h1>Éléphants et braconniers</h1>
-<p class="credit">Cette animation a été réalisée à partir de l'animation produite initialement par Philippe Cosentino (simulation multi-agents Edu'Modèles).</p>
+<h1>Les éléphantes de Gorongosa</h1>
 
 <div class="card ctx">
-  <h2>Le contexte : les éléphants de Gorongosa</h2>
+  <div class="ctxgrid"><div class="ctxtxt">
   <p><b>Gorongosa</b> est un parc national situé au centre du <b>Mozambique</b>, un pays du sud-est de l'Afrique, au bord de l'océan Indien. Au début des années 1970, environ 2 500 éléphants y vivaient.</p>
   <p>De 1977 à 1992, le Mozambique a connu une <b>guerre civile</b>. Les combattants ont massacré les éléphants pour vendre leur <b>ivoire</b>, c'est-à-dire leurs défenses, et acheter des armes. Environ 90 % des éléphants du parc ont été tués.</p>
   <p>Les défenses sont des dents (des incisives) très allongées, qui servent à creuser, à arracher l'écorce et à se défendre. Avant la guerre, environ <b>18 %</b> des femelles naissaient naturellement sans défenses. Après la guerre, les scientifiques ont constaté qu'environ <b>51 %</b> des femelles en étaient dépourvues.</p>
+  <details class="more"><summary>En savoir plus : comment se transmet le caractère « sans défenses » ?</summary>
+    <p>L'absence de défenses est due à une version particulière (un <b>allèle</b>) d'un gène porté par le <b>chromosome X</b>.</p>
+    <p>Chez une femelle, il suffit d'un seul exemplaire de cet allèle pour qu'elle n'ait pas de défenses. Elle le transmet en moyenne à <b>la moitié de ses petits</b>.</p>
+    <p>Chez les mâles, qui n'ont qu'un chromosome X, cet allèle est mortel avant la naissance. C'est pourquoi on n'observe que des <b>femelles</b> sans défenses.</p>
+    <p class="src">D'après Campbell-Staton et al., <i>Science</i>, 2021.</p>
+  </details>
+  </div>
+  <div class="ctxfig"><figure><svg viewBox="0 0 340 310" role="img" aria-label="Carte de l'Afrique situant le parc national de Gorongosa au Mozambique">
+<rect width="340" height="310" fill="var(--sea)" rx="10"/>
+<polygon points="56.8,12.8 72.0,15.6 92.0,8.8 120.8,7.6 124.0,15.2 122.0,22.0 140.0,26.8 156.0,34.0 160.0,27.6 172.0,25.6 180.0,29.6 199.6,31.2 209.2,30.8 210.0,36.4 216.0,48.0 222.0,60.0 228.8,72.0 234.0,84.0 238.8,93.6 246.8,102.0 252.4,109.6 260.0,114.4 276.0,110.8 285.2,108.8 284.0,116.0 279.2,128.0 270.0,138.0 260.0,148.0 248.0,160.0 240.0,168.0 236.8,183.2 241.6,198.0 242.0,214.0 230.0,226.0 221.2,242.0 210.4,259.6 204.0,275.6 192.0,288.0 182.4,292.0 160.0,295.2 153.6,292.0 148.8,274.0 140.0,264.0 138.0,247.6 130.0,230.0 127.2,219.2 133.6,206.0 132.8,191.2 128.8,180.0 117.2,160.0 117.6,140.8 114.0,138.0 104.0,138.8 93.6,130.4 80.0,133.6 68.0,135.6 50.0,138.4 36.8,130.8 27.2,122.0 20.0,112.8 10.4,97.2 14.0,78.0 12.0,72.0 20.0,60.0 27.2,45.6 40.8,38.0 41.6,26.0 49.6,21.6" fill="var(--land)" stroke="var(--landline)" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="277.2,204.0 282.0,218.0 279.2,224.0 272.0,244.0 268.0,256.0 260.0,258.0 254.8,248.0 256.0,236.0 257.6,222.0 266.0,218.8 272.0,210.0" fill="var(--land)" stroke="var(--landline)" stroke-width="1.2"/>
+<polygon points="200.8,199.6 220.0,202.0 241.6,198.0 242.0,214.0 230.0,226.0 221.2,242.0 210.4,259.6 208.0,263.2 207.6,252.0 205.2,245.6 209.6,241.2 211.6,232.0 210.8,223.2 201.6,220.0 201.6,218.4 212.8,213.2 218.0,209.2" fill="var(--moz)" stroke="var(--landline)" stroke-width="1"/>
+<circle cx="217.6" cy="231.6" r="7" fill="none" stroke="var(--acc)" stroke-width="2.5"/><circle cx="217.6" cy="231.6" r="3" fill="var(--acc)"/>
+<line x1="209.6" y1="231.6" x2="187.6" y2="231.6" stroke="var(--acc)" stroke-width="1.5"/>
+<text x="183.6" y="228.6" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">Gorongosa</text>
+<text x="183.6" y="242.6" text-anchor="end" font-size="11" fill="var(--ink)">(Mozambique)</text>
+<text x="150" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="var(--landline)" letter-spacing="3">AFRIQUE</text>
+<text x="10" y="300" font-size="10" fill="var(--soft)">Carte simplifiée</text>
+</svg><figcaption>Le parc national de Gorongosa, au centre du Mozambique.</figcaption></figure>
+  <figure><svg viewBox="0 0 300 150" role="img" aria-label="Illustration d'une éléphante avec défenses et d'une éléphante sans défenses">
+<rect width="300" height="150" fill="var(--sea2)" rx="10"/><rect y="105" width="300" height="45" fill="var(--g1)" rx="0"/>
+<g transform="translate(58,120) scale(82)" fill="var(--grey)" stroke="none">
+<ellipse cx="0" cy="0" rx=".6" ry=".07" fill="rgba(0,0,0,.18)"/>
+<rect x="-.38" y="-.4" width=".13" height=".4"/><rect x="-.12" y="-.4" width=".13" height=".4"/><rect x=".12" y="-.4" width=".13" height=".4"/><rect x=".3" y="-.4" width=".12" height=".4"/>
+<ellipse cx="0" cy="-.5" rx=".5" ry=".3"/><circle cx=".5" cy="-.6" r=".22"/>
+<path d="M.66,-.55 Q.82,-.35 .76,-.08" fill="none" stroke="var(--grey)" stroke-width=".11" stroke-linecap="round"/>
+<ellipse cx=".38" cy="-.6" rx=".13" ry=".2" fill="rgba(0,0,0,.18)"/><circle cx=".58" cy="-.66" r=".025" fill="#222"/>
+<path d="M.6,-.48 Q.8,-.36 .95,-.47" fill="none" stroke="#fbf6e9" stroke-width=".075" stroke-linecap="round"/><path d="M.6,-.48 Q.8,-.36 .95,-.47" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".01"/>
+</g><g transform="translate(205,120) scale(82)" fill="var(--grey)" stroke="none">
+<ellipse cx="0" cy="0" rx=".6" ry=".07" fill="rgba(0,0,0,.18)"/>
+<rect x="-.38" y="-.4" width=".13" height=".4"/><rect x="-.12" y="-.4" width=".13" height=".4"/><rect x=".12" y="-.4" width=".13" height=".4"/><rect x=".3" y="-.4" width=".12" height=".4"/>
+<ellipse cx="0" cy="-.5" rx=".5" ry=".3"/><circle cx=".5" cy="-.6" r=".22"/>
+<path d="M.66,-.55 Q.82,-.35 .76,-.08" fill="none" stroke="var(--grey)" stroke-width=".11" stroke-linecap="round"/>
+<ellipse cx=".38" cy="-.6" rx=".13" ry=".2" fill="rgba(0,0,0,.18)"/><circle cx=".58" cy="-.66" r=".025" fill="#222"/>
+
+</g>
+<text x="75" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Avec défenses</text>
+<text x="225" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Sans défenses</text>
+<line x1="150" y1="12" x2="150" y2="140" stroke="var(--line)" stroke-dasharray="4 4"/>
+</svg><figcaption>Deux femelles : seules les défenses les distinguent (illustration).</figcaption></figure></div>
+  </div>
   <p class="q">Problème : comment expliquer que la proportion d'éléphantes sans défenses ait autant augmenté ? Est-ce dû au braconnage (sélection), au hasard (dérive génétique), ou aux deux ?</p>
   <p class="go">Simule maintenant ces hypothèses en faisant varier les paramètres et en observant l'évolution du troupeau d'éléphantes au fil des générations.</p>
 </div>
