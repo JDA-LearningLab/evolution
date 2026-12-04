@@ -51,8 +51,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
 .check input{width:20px;height:20px;accent-color:var(--acc)}
 .msg{min-height:24px;margin-top:10px;font-weight:500;color:var(--acc)}
-.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
-.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig.s{min-height:220px}
 .runs{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--soft)}
 .runs .cur{color:var(--ink);font-weight:700}
@@ -66,7 +65,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:8px 0}
 details li{margin-bottom:6px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 a{color:var(--blue)}
-@media(max-width:900px){.top,.charts,.row2{grid-template-columns:minmax(0,1fr)}.sav{min-height:330px}}
+@media(max-width:900px){.top,.row2{grid-template-columns:minmax(0,1fr)}.sav{min-height:330px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -141,15 +140,11 @@ a{color:var(--blue)}
 </div>
 </div></div>
 
-<div class="band" style="padding-top:0"><div class="wrap charts">
+<div class="band" style="padding-top:0"><div class="wrap">
   <div class="card">
     <h2>Part des éléphantes sans défenses (%)</h2>
     <div class="fig"><svg id="c1" role="img" aria-label="Courbe du pourcentage d'éléphantes sans défenses"></svg></div>
     <div class="runs" id="runs"></div>
-  </div>
-  <div class="card">
-    <h2>Effectif du troupeau</h2>
-    <div class="fig s"><svg id="c2" role="img" aria-label="Courbe de l'effectif"></svg></div>
     <p style="font-size:13px;color:var(--soft);margin-top:8px">Chaque essai garde sa couleur, ce qui permet de comparer plusieurs simulations sur le même graphique. L'essai en cours est en trait épais.</p>
   </div>
 </div></div>
@@ -158,8 +153,6 @@ a{color:var(--blue)}
   <div class="card">
     <h2>Résultats de l'essai en cours</h2>
     <div class="tbl scroll"><table><thead><tr><th>Génération</th><th>Effectif</th><th>Avec défenses</th><th>Sans défenses</th><th>% sans défenses</th></tr></thead><tbody id="tb"></tbody></table></div>
-    <div class="btns"><button class="b" id="bCopy" style="grid-column:1/-1">Copier toutes les données pour le tableur</button></div>
-    <div class="msg" id="cmsg" aria-live="polite"></div>
   </div>
   <div class="card">
     <h2>Comment fonctionne le modèle ?</h2>
@@ -351,9 +344,9 @@ function chart(svg,key,yMax,unit){
   if(c){const d=r.h[r.h.length-1];o+=`<circle cx="${X(d.g)}" cy="${Y(d[key])}" r="4.5" fill="${r.col}"/>`;}});
  svg.innerHTML=o;
 }
-function drawCharts(){chart($('c1'),'pc',100,sval());const m=Math.max(10,...runs.flatMap(r=>r.h.map(d=>d.n)));chart($('c2'),'n',Math.ceil(m/10)*10,'');}
+function drawCharts(){chart($('c1'),'pc',100,sval());}
 function sval(){return $('c1').clientWidth<520?'':' %';}
-const roC=new ResizeObserver(drawCharts);roC.observe($('c1'));roC.observe($('c2'));
+const roC=new ResizeObserver(drawCharts);roC.observe($('c1'));
 
 function refresh(){
  const r=rec();$('hG').textContent=gen;$('hN').textContent=r.n;$('hP').textContent=Math.round(r.pc)+' %';
@@ -371,13 +364,7 @@ $('codeF').addEventListener('submit',ev=>{ev.preventDefault();let h=5381;for(con
 $('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;const v=PRE[b.dataset.i].v;for(const k in v)S[k].value=v[k];showVals();newPop();});
 $('bRun').onclick=run;$('bStep').onclick=oneStep;$('bNew').onclick=()=>{if(!busy)newPop();};$('bTen').onclick=ten;
 $('bClear').onclick=()=>{if(busy)return;runs=[];runCount=0;newPop();};
-$('bCopy').onclick=async()=>{
- const mx=Math.max(...runs.map(r=>r.h.length));let head=['Génération'];runs.forEach(r=>{const n=r.label.split(' :')[0];head.push(n+' effectif',n+' % sans défenses');});
- const rows=[head.join('\t')];
- for(let g=0;g<mx;g++){const l=[g];runs.forEach(r=>{const d=r.h[g];l.push(d?d.n:'',d?d.pc.toFixed(1).replace('.',','):'');});rows.push(l.join('\t'));}
- try{await navigator.clipboard.writeText(rows.join('\n'));$('cmsg').textContent='Données copiées : colle-les dans le tableur (Ctrl+V).';}
- catch(err){$('cmsg').textContent='La copie a été refusée par le navigateur. Sélectionne le tableau à la main.';}
-};
+
 
 readCss();showVals();newPop();requestAnimationFrame(frame);
 }
