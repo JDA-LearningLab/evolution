@@ -4,4 +4,4 @@ Simulation pour la SVT en classe de seconde : sélection naturelle et dérive g�
 
 Application en ligne : https://jda-learninglab.github.io/evolution/
 
-Conception pédagogique : N. Rousseau, professeur de SVT. Développement réalisé avec l’aide de l’IA Claude (Anthropic), d’après l’animation initiale de Philippe Cosentino (Edu’Modèles).
+Conception pédagogique : N. Rousseau, professeure de SVT. Développement réalisé avec l’aide de l’IA Claude (Anthropic). D’après le travail et la création du module de modélisation algorithmique Edu’Modèles de Philippe Cosentino.
