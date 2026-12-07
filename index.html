@@ -145,7 +145,7 @@ a{color:var(--blue)}
     <label for="sH">Mortalité due au hasard <span id="vH"></span></label>
     <input type="range" id="sH" min="0" max="80" step="5" value="10">
     <small>Probabilité que <b>n'importe quelle</b> éléphante meure (sécheresse, maladie…).</small>
-    <label for="sS">Désavantage sans défenses (sélection naturelle) <span id="vS"></span></label>
+    <label for="sS">Avantage des défenses dans la nature <span id="vS"></span></label>
     <input type="range" id="sS" min="0" max="50" step="5" value="0">
     <small>Probabilité qu'une éléphante <b>sans défenses</b> meure parce qu'elle se nourrit et se défend moins bien dans le milieu naturel.</small>
     <label for="sG">Nombre de générations <span id="vG"></span></label>
@@ -197,7 +197,7 @@ a{color:var(--blue)}
     <p>À chaque génération :</p>
     <ol>
       <li><b>Braconnage.</b> Chaque éléphante avec défenses risque d'être tuée selon le réglage « Braconnage ». Les éléphantes sans défenses sont épargnées.</li>
-      <li><b>Sélection naturelle.</b> Chaque éléphante sans défenses risque de mourir selon le réglage « Désavantage sans défenses » : sans défenses, il est plus difficile de creuser pour trouver de l'eau, d'arracher l'écorce et de se défendre.</li>
+      <li><b>Sélection naturelle.</b> Chaque éléphante sans défenses risque de mourir selon le réglage « Avantage des défenses dans la nature » : sans défenses, il est plus difficile de creuser pour trouver de l'eau, d'arracher l'écorce et de se défendre.</li>
       <li><b>Hasard.</b> Chaque survivante peut encore mourir, quel que soit son caractère.</li>
       <li><b>Naissances.</b> Le troupeau se reconstitue sans dépasser l'effectif de départ, et chaque survivante a au plus un petit. Chaque petit a le même caractère que sa mère, tirée au hasard parmi les survivantes.</li>
     </ol>
@@ -238,7 +238,7 @@ function newPop(){
  const p=P();const nt=Math.round(p.N*p.p0);pop=[];
  for(let i=0;i<p.N;i++)pop.push(mkEle(i<nt,Math.random()*.94+.03,.45+Math.random()*.5,0));
  gen=0;runCount++;
- runs.push({label:`Essai ${runCount} : ${p.N} éléph., ${val('P')} % au départ, braconnage ${val('B')} %, hasard ${val('H')} %${val('S')?`, désavantage ${val('S')} %`:''}`,col:COLS[(runCount-1)%COLS.length],h:[rec()]});
+ runs.push({label:`Essai ${runCount} : ${p.N} éléph., ${val('P')} % au départ, braconnage ${val('B')} %, hasard ${val('H')} %${val('S')?`, avantage des défenses ${val('S')} %`:''}`,col:COLS[(runCount-1)%COLS.length],h:[rec()]});
  if(runs.length>12)runs.shift();
  $('msg').textContent='';refresh();
 }
