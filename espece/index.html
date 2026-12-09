@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Même espèce ?</title>
+<meta name="claude:search" content="Jeu de SVT pour la classe de seconde sur la notion d'espèce. Les élèves examinent dix paires d'êtres vivants présentées comme des étiquettes de muséum, révèlent des indices (apparence, reproduction, descendance, génétique) et décident s'il s'agit d'une même espèce, de deux espèces ou d'un cas limite, puis reconstituent la définition de l'espèce. Quiz à indices avec score, façon enquête de naturaliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: enquête de naturaliste, vive et claire, pour des élèves de 15 ans
+   IDEA: un tiroir de muséum — deux étiquettes de spécimens et un tampon de verdict
+   PICTURE: la paire d'étiquettes épinglées avec le tampon central « ? » qui devient =, ≠ ou ~
+   COLOUR and TYPE: vert forêt profond dominant, sauge pâle en soutien, jaune coccinelle en accent ; Bitter 800 + Source Sans 3
+   LAYOUT: une colonne calme ; spécimens en haut, indices, puis boutons de verdict */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f19);--ink:light-dark(#11231d,#e8f1ec);--soft:light-dark(#4b5f58,#a9bdb5);--forest:light-dark(#0f4c3a,#0f4c3a);--sage:light-dark(#e3efe6,#14322a);--card:light-dark(#ffffff,#102a22);--line:light-dark(#c9dccf,#2a4c41);--acc:#f2b705;--ok:light-dark(#127a4a,#4fd08f);--bad:light-dark(#b3261e,#ff8a80);--mid:light-dark(#9a6a00,#f2c94c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--forest);color:#fff;padding:18px 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:clamp(24px,4vw,34px)}
+.top h1 span{color:var(--acc)}
+.meta{display:flex;gap:14px;align-items:center;font-weight:600;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px;white-space:nowrap}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Même espèce <span>?</span></h1>
+  <div class="meta"><span class="pill" id="who">Binôme</span><span class="pill">Score : <b id="score">0</b></span></div>
+</div></header>
+
+<style>
+.intro{padding:32px 0 48px}
+.intro h2{font-size:clamp(28px,5vw,44px);margin-bottom:14px}
+.intro p{max-width:66ch}
+.rules{background:var(--sage);border-radius:14px;padding:18px 22px;margin:20px 0}
+.rules li{margin:4px 0}
+.field{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.field input{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 240px;min-height:44px}
+.go{background:var(--acc);color:#1b1400;font-weight:700;padding:10px 22px}
+.go:hover{filter:brightness(1.05)}
+.ghost{background:transparent;border-color:var(--line);color:var(--ink);padding:8px 16px;font-weight:600}
+</style>
+<main>
+<section class="intro wrap" id="intro">
+  <h2>Enquête au muséum : ces êtres vivants appartiennent-ils à la même espèce ?</h2>
+  <p>Le conservateur du muséum a mélangé les étiquettes de son tiroir. Pour chacune des 10 paires de spécimens, à vous de trancher : <b>même espèce</b>, <b>deux espèces différentes</b>, ou <b>cas limite</b> où la définition habituelle ne suffit pas.</p>
+  <ul class="rules">
+    <li>Le premier indice (l'apparence) est gratuit. Chaque indice supplémentaire coûte <b>2 points</b>.</li>
+    <li>Une paire rapporte jusqu'à <b>10 points</b> : bonne réponse = points restants, réponse acceptable = moitié, erreur = 0.</li>
+    <li>À la fin, reconstituez la définition de l'espèce pour gagner des points bonus.</li>
+  </ul>
+  <form class="field" id="startForm">
+    <input id="team" maxlength="40" placeholder="Prénoms du binôme (facultatif)" aria-label="Prénoms du binôme">
+    <button class="go" type="submit">Ouvrir le tiroir</button>
+  </form>
+</section>
+
+<style>
+.game{padding:24px 0 48px}
+.dots{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.dots i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--acc)}.dots i.done{background:var(--forest)}
+:root[data-theme=dark] .dots i.done{background:#4fd08f}
+.drawer{background:var(--sage);border-radius:18px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2vw,22px);align-items:center}
+.tag{background:var(--card);border:1.5px solid var(--line);border-radius:6px 26px 6px 6px;padding:18px 18px 16px 30px;position:relative;box-shadow:0 6px 0 -2px var(--line);min-height:120px}
+.tag::before{content:"";position:absolute;left:11px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--soft)}
+.tag h3{font-size:clamp(18px,2.6vw,24px)}
+.tag em{display:block;color:var(--soft);margin-top:4px;font-size:15px}
+.stamp{width:clamp(64px,11vw,92px);aspect-ratio:1;border-radius:50%;border:4px dashed var(--forest);display:grid;place-items:center;font:800 clamp(30px,5vw,44px) Bitter,serif;color:var(--forest);background:var(--card);transition:transform .35s}
+:root[data-theme=dark] .stamp{border-color:#4fd08f;color:#4fd08f}
+.stamp.set{transform:rotate(-12deg) scale(1.08);border-style:solid}
+.stamp.ok{border-color:var(--ok);color:var(--ok)}.stamp.mid{border-color:var(--mid);color:var(--mid)}.stamp.bad{border-color:var(--bad);color:var(--bad)}
+@media(max-width:600px){.drawer{grid-template-columns:minmax(0,1fr)}.stamp{justify-self:center}}
+</style>
+<section class="game wrap hide" id="game">
+  <div class="dots" id="dots"></div>
+  <p id="caseNum" style="margin:0 0 6px;color:var(--soft);font-weight:600"></p>
+  <div class="drawer">
+    <div class="tag"><h3 id="aName"></h3><em id="aLat"></em></div>
+    <div class="stamp" id="stamp">?</div>
+    <div class="tag"><h3 id="bName"></h3><em id="bLat"></em></div>
+  </div>
+
+<style>
+.clues{margin-top:22px;display:grid;gap:10px}
+.clue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.clue b{font-family:Bitter,serif;white-space:nowrap}
+.clue.locked{border-style:dashed;background:transparent}
+.clue .reveal{background:var(--forest);color:#fff;padding:6px 14px;font-weight:600;justify-self:start}
+.clue p{margin:0}
+.potential{margin:14px 0 0;color:var(--soft)}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.answers button{background:var(--card);border-color:var(--forest);color:var(--ink);font-weight:700;padding:12px 8px}
+:root[data-theme=dark] .answers button{border-color:#4fd08f}
+.answers button:hover:not(:disabled){background:var(--sage)}
+.answers button:disabled{opacity:.45;cursor:default}
+.answers button.pick{opacity:1;background:var(--forest);color:#fff}
+@media(max-width:600px){.answers{grid-template-columns:minmax(0,1fr)}}
+.fb{margin-top:18px;border-radius:14px;padding:18px 20px;border-left:6px solid var(--ok);background:var(--sage)}
+.fb.mid{border-color:var(--mid)}.fb.bad{border-color:var(--bad)}
+.fb h3{font-size:22px;margin-bottom:6px}
+.fb p{margin:6px 0}
+.lesson{font-weight:700}
+.next{margin-top:14px}
+</style>
+  <div class="clues" id="clues"></div>
+  <p class="potential" id="potential"></p>
+  <div class="answers" id="answers">
+    <button data-a="same">Même espèce</button>
+    <button data-a="diff">Deux espèces</button>
+    <button data-a="limit">Cas limite</button>
+  </div>
+  <div class="fb hide" id="fb" aria-live="polite">
+    <h3 id="fbTitle"></h3>
+    <p id="fbText"></p>
+    <p class="lesson" id="fbLesson"></p>
+    <button class="go next" id="nextBtn">Paire suivante</button>
+  </div>
+</section>
+
+<style>
+.def{padding:24px 0 48px}
+.def h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.sentence{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px 22px;font-size:19px;line-height:2.1}
+.blank{display:inline-block;min-width:7.5em;border-bottom:3px solid var(--forest);text-align:center;padding:0 6px;font-weight:700;color:var(--forest);line-height:1.4}
+:root[data-theme=dark] .blank{color:#4fd08f;border-color:#4fd08f}
+.blank.cur{background:color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bank button{background:var(--sage);color:var(--ink);border-color:var(--line);padding:8px 14px;font-weight:600}
+.bank button:disabled{opacity:.35}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.defMsg{min-height:1.6em;margin-top:10px;font-weight:600}
+</style>
+<section class="def wrap hide" id="def">
+  <h2>Dernière étape : reconstituez la définition</h2>
+  <p>Cliquez sur les mots dans l'ordre pour compléter les trous. Chaque mot bien placé du premier coup rapporte 1 point.</p>
+  <div class="sentence" id="sentence"></div>
+  <div class="bank" id="bank"></div>
+  <p class="defMsg" id="defMsg" aria-live="polite"></p>
+</section>
+
+<style>
+.end{padding:28px 0 56px}
+.big{font:800 clamp(48px,10vw,84px)/1 Bitter,serif;color:var(--forest)}
+:root[data-theme=dark] .big{color:#4fd08f}
+.recap{width:100%;border-collapse:collapse;margin:18px 0}
+.recap th,.recap td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.recap td.n{text-align:right;white-space:nowrap}
+.keep{background:var(--sage);border-radius:14px;padding:18px 22px;margin-top:18px}
+.keep h3{font-size:22px;margin-bottom:6px}
+.keep li{margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<section class="end wrap hide" id="end">
+  <h2 style="font-size:clamp(28px,5vw,42px)">Tiroir rangé !</h2>
+  <p id="endWho" style="color:var(--soft);font-weight:600"></p>
+  <div class="big" id="final"></div>
+  <table class="recap stack"><thead><tr><th>Paire</th><th>Votre verdict</th><th>Points</th></tr></thead><tbody id="recap"></tbody></table>
+  <div class="keep">
+    <h3>À retenir</h3>
+    <ul>
+      <li>Une espèce peut être considérée comme une <b>population d'individus suffisamment isolés génétiquement</b> des autres populations.</li>
+      <li>Critère pratique souvent utilisé : les individus d'une même espèce sont <b>interféconds</b> et leur descendance est <b>fertile</b>.</li>
+      <li>L'<b>apparence</b> ne suffit pas : une même espèce peut être très variée (races, mâle/femelle, allèles différents) et deux espèces peuvent se ressembler.</li>
+      <li>Ce critère a des <b>limites</b> : espèces fossiles, êtres vivants sans reproduction sexuée, hybrides fertiles entre espèces proches.</li>
+      <li>Une espèce n'existe que pendant un <b>laps de temps fini</b> : elle naît par spéciation et disparaît par extinction.</li>
+    </ul>
+  </div>
+  <div class="row">
+    <button class="go" id="copyBtn">Copier le résultat</button>
+    <button class="ghost" id="againBtn">Rejouer</button>
+  </div>
+  <p id="copyMsg" style="color:var(--soft)"></p>
+</section>
+</main>
+
+<script>
+{
+const C=[
+{a:["Chihuahua","Canis lupus familiaris"],b:["Dogue allemand","Canis lupus familiaris"],ans:"same",half:[],
+cl:["Environ 20 cm au garrot et 2 kg pour l'un, plus de 80 cm et 60 kg pour l'autre.","Un accouplement naturel est difficile à cause de la différence de taille, mais l'insémination artificielle fonctionne.","Les chiots issus de deux races différentes sont fertiles.","Toutes les races de chiens ont des génomes très proches : elles descendent toutes du loup domestiqué."],
+ex:"Ce sont deux races d'une même espèce. Les races sont le résultat d'une sélection pratiquée par l'être humain : elles sont interfécondes et leur descendance est fertile.",
+le:"L'apparence n'est pas un bon critère pour définir une espèce."},
+{a:["Âne","Equus asinus"],b:["Cheval","Equus caballus"],ans:"diff",half:["limit"],
+cl:["Deux équidés à sabot unique ; l'âne a de longues oreilles et une crinière courte.","Un âne et une jument peuvent s'accoupler et donner un petit : le mulet.","Le mulet est presque toujours stérile : il ne peut pas avoir de descendants.","L'âne possède 62 chromosomes, le cheval 64, le mulet 63 : ses chromosomes ne peuvent pas s'apparier correctement lors de la formation des gamètes."],
+ex:"Âne et cheval peuvent se reproduire ensemble, mais leur descendance est stérile : ce sont deux espèces différentes.",
+le:"Il ne suffit pas d'avoir un petit : la descendance doit être fertile."},
+{a:["Canard colvert mâle","Anas platyrhynchos"],b:["Canard colvert femelle","Anas platyrhynchos"],ans:"same",half:[],
+cl:["L'un a une tête vert brillant et un collier blanc, l'autre un plumage brun tacheté.","Ils forment des couples au printemps.","Les canetons sont fertiles et donnent à leur tour des canards des deux aspects.","Ils ont les mêmes gènes ; certains s'expriment différemment selon le sexe."],
+ex:"Mâle et femelle d'une même espèce peuvent être très différents : c'est le dimorphisme sexuel.",
+le:"Une même espèce peut regrouper des individus d'aspects très différents."},
+{a:["Pouillot véloce","Phylloscopus collybita"],b:["Pouillot fitis","Phylloscopus trochilus"],ans:"diff",half:[],
+cl:["Deux petits oiseaux verdâtres presque identiques : même les ornithologues les confondent.","Leurs chants sont très différents : le véloce répète deux notes, le fitis chante une descente mélodieuse. Une femelle ne répond qu'au chant de sa propre population.","Les hybrides sont exceptionnels dans la nature.","Leur ADN est nettement différent."],
+ex:"Ces deux oiseaux se ressemblent mais ne se reproduisent pas entre eux : leurs chants les isolent. Ce sont deux espèces « jumelles ».",
+le:"Deux espèces différentes peuvent se ressembler beaucoup : c'est l'isolement reproducteur qui compte."},
+{a:["Coccinelle arlequin rouge à points noirs","Harmonia axyridis"],b:["Coccinelle arlequin noire à taches rouges","Harmonia axyridis"],ans:"same",half:[],
+cl:["L'une est orangée avec de nombreux points noirs, l'autre est noire avec deux ou quatre taches rouges.","Elles s'accouplent entre elles.","Une même ponte peut donner des coccinelles des deux formes, toutes fertiles.","La couleur dépend des allèles d'un seul gène, le gène pannier."],
+ex:"Les différentes formes de coccinelle arlequin portent des allèles différents d'un même gène : c'est la diversité génétique au sein d'une espèce.",
+le:"Des allèles différents donnent des individus variés au sein d'une même espèce."},
+{a:["Lion","Panthera leo"],b:["Tigre","Panthera tigris"],ans:"diff",half:["limit"],
+cl:["Deux grands félins : pelage fauve uni pour l'un, rayé pour l'autre.","Dans la nature, ils ne se rencontrent presque jamais et se comportent différemment : le lion vit en groupe, le tigre est solitaire.","En captivité, ils peuvent donner un « ligre » : les mâles sont stériles, les femelles parfois fertiles.","Leurs lignées évoluent séparément depuis plusieurs millions d'années."],
+ex:"Lion et tigre sont isolés dans la nature (milieux et comportements différents) et leurs hybrides de zoo sont peu fertiles : ce sont deux espèces.",
+le:"L'isolement reproducteur peut être géographique ou comportemental."},
+{a:["Humain né au Groenland","Homo sapiens"],b:["Humaine née au Kenya","Homo sapiens"],ans:"same",half:[],
+cl:["Couleur de peau, taille, forme du visage différentes.","Des couples se forment entre personnes de toutes origines.","Leurs enfants sont fertiles.","Deux humains pris au hasard partagent environ 99,9 % de leur ADN : la diversité génétique humaine est plus faible que celle des chimpanzés."],
+ex:"Tous les humains actuels appartiennent à une seule espèce, Homo sapiens. Les différences visibles ne reflètent qu'une très petite partie du génome.",
+le:"Il n'existe qu'une seule espèce humaine actuelle."},
+{a:["Ours brun (grizzly)","Ursus arctos"],b:["Ours polaire","Ursus maritimus"],ans:"diff",half:["limit"],
+cl:["L'un est brun et vit en forêt et en montagne, l'autre est blanc et chasse les phoques sur la banquise.","Leurs milieux sont différents et ils se rencontrent rarement ; avec le réchauffement, les grizzlis remontent vers le nord.","Des hybrides, les « pizzlys », ont été observés dans la nature au Canada… et ils sont fertiles !","Les deux populations ont évolué séparément pendant des centaines de milliers d'années et restent bien distinctes génétiquement."],
+ex:"Ils peuvent avoir une descendance fertile, et pourtant on les considère comme deux espèces : leurs populations restent suffisamment isolées génétiquement. « Cas limite » était aussi défendable.",
+le:"L'interfécondité est un critère pratique, mais pas absolu : ce qui compte, c'est l'isolement génétique des populations."},
+{a:["Bactérie E. coli, souche A","Escherichia coli"],b:["Bactérie E. coli, souche B","Escherichia coli"],ans:"limit",half:["same"],
+cl:["Deux bâtonnets microscopiques d'apparence identique.","Pas de reproduction sexuée : une bactérie se divise en deux.","Chaque bactérie donne deux bactéries identiques à elle, aux mutations près.","Les bactéries échangent parfois des morceaux d'ADN, même avec des bactéries d'autres espèces."],
+ex:"Sans reproduction sexuée, on ne peut pas parler d'interfécondité : les scientifiques classent les bactéries selon leurs ressemblances génétiques. Elles sont classées dans la même espèce, mais la définition habituelle ne s'applique pas.",
+le:"Le critère d'interfécondité ne s'applique pas aux êtres vivants sans reproduction sexuée."},
+{a:["Humain actuel","Homo sapiens"],b:["Homme de Néandertal","Homo neanderthalensis"],ans:"limit",half:["same","diff"],
+cl:["Néandertal était plus trapu, avec un bourrelet au-dessus des yeux et un grand volume crânien.","Impossible à tester : Néandertal a disparu il y a environ 40 000 ans.","Les humains actuels non africains portent environ 2 % d'ADN néandertalien : des enfants sont nés et ont eu une descendance.","Les deux lignées ont évolué séparément pendant plusieurs centaines de milliers d'années."],
+ex:"Pour une espèce disparue, on ne peut pas tester l'interfécondité. L'ADN montre pourtant des croisements féconds. Les scientifiques en débattent : la plupart en font deux espèces, d'autres une seule.",
+le:"Une espèce n'existe que pendant un laps de temps fini ; pour les fossiles, la définition est difficile à appliquer."}
+];
+const LAB=["Apparence","Reproduction","Descendance","Génétique"];
+const VERD={same:"Même espèce",diff:"Deux espèces",limit:"Cas limite"};
+const SYM={same:"=",diff:"≠",limit:"~"};
+const DEF=[
+{t:"Une espèce peut être considérée comme une "},{w:"population"},{t:" d'individus suffisamment "},{w:"isolés"},{t:" "},{w:"génétiquement"},{t:" des autres populations. Critère pratique : ses individus sont "},{w:"interféconds"},{t:" et leur descendance est "},{w:"fertile"},{t:". Une espèce n'existe que pendant un "},{w:"laps de temps fini"},{t:" : elle apparaît par spéciation et disparaît par "},{w:"extinction"},{t:"."}
+];
+const DISTRACT=["se ressemblent","stérile","identiques","infini","de même couleur"];
+const $=id=>document.getElementById(id);
+let i=0,shown=1,score=0,team="",log=[],dIdx=0,dMiss=false,dPts=0;
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(id){for(const s of["intro","game","def","end"])$(s).classList.toggle("hide",s!==id);window.scrollTo(0,0)}
+function pot(){return 10-2*(shown-1)}
+
+$("startForm").addEventListener("submit",e=>{e.preventDefault();team=$("team").value.trim();$("who").textContent=team||"Binôme";start()});
+function start(){i=0;score=0;log=[];$("score").textContent=0;show("game");load()}
+
+function load(){
+  shown=1;const c=C[i];
+  $("dots").innerHTML=C.map((_,k)=>`<i class="${k<i?"done":k===i?"on":""}"></i>`).join("");
+  $("caseNum").textContent=`Paire ${i+1} sur ${C.length}`;
+  $("aName").textContent=c.a[0];$("bName").textContent=c.b[0];
+  $("aLat").textContent=c.a[1];$("bLat").textContent=c.b[1];
+  const st=$("stamp");st.className="stamp";st.textContent="?";
+  $("fb").classList.add("hide");
+  for(const b of $("answers").querySelectorAll("button")){b.disabled=false;b.classList.remove("pick")}
+  renderClues();
+}
+function renderClues(done){
+  const c=C[i];
+  $("clues").innerHTML=c.cl.map((t,k)=>k<shown||done
+    ?`<div class="clue"><b>${LAB[k]}</b><p>${esc(t)}</p></div>`
+    :`<div class="clue locked"><b>${LAB[k]}</b>${k===shown?`<button class="reveal" data-r="1">Révéler (−2 pts)</button>`:`<p style="color:var(--soft)">Indice verrouillé</p>`}</div>`).join("");
+  $("potential").textContent=done?"":`Cette paire peut encore vous rapporter ${pot()} points.`;
+}
+$("clues").addEventListener("click",e=>{if(e.target.dataset.r){shown++;renderClues()}});
+
+$("answers").addEventListener("click",e=>{
+  const a=e.target.dataset.a;if(!a)return;const c=C[i];
+  let pts=0,cls="bad",title="Pas tout à fait…";
+  if(a===c.ans){pts=pot();cls="ok";title=`Bravo ! +${pts} points`}
+  else if(c.half.includes(a)){pts=Math.round(pot()/2);cls="mid";title=`Défendable : +${pts} points`}
+  else title="Raté : 0 point";
+  score+=pts;$("score").textContent=score;
+  log.push({n:`${c.a[0]} / ${c.b[0]}`,v:VERD[a],p:pts});
+  for(const b of $("answers").querySelectorAll("button")){b.disabled=true;if(b.dataset.a===a)b.classList.add("pick")}
+  const st=$("stamp");st.textContent=SYM[c.ans];st.className=`stamp set ${cls}`;
+  const fb=$("fb");fb.className=`fb ${cls==="ok"?"":cls}`;
+  $("fbTitle").textContent=title;
+  $("fbText").textContent=`Réponse attendue : ${VERD[c.ans]}. ${c.ex}`;
+  $("fbLesson").textContent=c.le;
+  $("nextBtn").textContent=i<C.length-1?"Paire suivante":"Passer à la définition";
+  renderClues(true);fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("nextBtn").addEventListener("click",()=>{i++;if(i<C.length)load();else startDef()});
+
+function startDef(){
+  dIdx=0;dMiss=false;dPts=0;show("def");$("defMsg").textContent="";
+  const words=DEF.filter(p=>p.w).map(p=>p.w).concat(DISTRACT).sort(()=>Math.random()-.5);
+  $("bank").innerHTML=words.map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join("");
+  renderSentence();
+}
+function renderSentence(){
+  let k=0;
+  $("sentence").innerHTML=DEF.map(p=>{if(p.t)return esc(p.t);const n=k++;
+    return `<span class="blank${n===dIdx?" cur":""}">${n<dIdx?esc(p.w):"&nbsp;"}</span>`}).join("");
+}
+$("bank").addEventListener("click",e=>{
+  const w=e.target.dataset.w;if(!w)return;
+  const target=DEF.filter(p=>p.w)[dIdx].w;
+  if(w===target){
+    if(!dMiss){dPts++;score++;$("score").textContent=score}
+    e.target.disabled=true;dIdx++;dMiss=false;renderSentence();
+    $("defMsg").textContent="";
+    if(dIdx===DEF.filter(p=>p.w).length){$("defMsg").textContent=`Définition complète ! Bonus : +${dPts} points.`;setTimeout(finish,1400)}
+  }else{
+    dMiss=true;const s=$("sentence");s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake");
+    $("defMsg").textContent="Ce mot ne convient pas ici, essayez encore.";
+  }
+});
+
+function finish(){
+  show("end");
+  const max=C.length*10+DEF.filter(p=>p.w).length;
+  $("final").textContent=`${score} / ${max}`;
+  $("endWho").textContent=team?`Binôme : ${team}`:"";
+  $("recap").innerHTML=log.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.v)}</td><td class="n">${r.p}</td></tr>`).join("")+
+    `<tr><td>Définition (bonus)</td><td>—</td><td class="n">${dPts}</td></tr>`;
+}
+$("copyBtn").addEventListener("click",async()=>{
+  const max=C.length*10+DEF.filter(p=>p.w).length;
+  const txt=`Même espèce ? — ${team||"Binôme"} : ${score}/${max}\n`+log.map(r=>`${r.n} : ${r.v} (${r.p})`).join("\n")+`\nDéfinition : ${dPts}`;
+  try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Résultat copié."}
+  catch{$("copyMsg").textContent="Copie impossible ici : notez votre score."}
+});
+$("againBtn").addEventListener("click",()=>show("intro"));
+}
+</script>
+</body>
+</html>
