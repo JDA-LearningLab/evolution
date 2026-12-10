@@ -139,23 +139,33 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <style>
 .def{padding:24px 0 48px}
 .def h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
-.sentence{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px 22px;font-size:19px;line-height:2.1}
-.blank{display:inline-block;min-width:7.5em;border-bottom:3px solid var(--forest);text-align:center;padding:0 6px;font-weight:700;color:var(--forest);line-height:1.4}
+.sentence{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 22px;font-size:18px;line-height:2.1}
+.para{padding:12px 0;border-bottom:1px solid var(--line)}.para:last-child{border:0}
+.para h4{font:800 15px/1.3 Bitter,serif;margin:0;color:var(--soft)}
+.para p{margin:0}
+.prog{font-weight:700;color:var(--soft);margin:8px 0 0}
+.sticky{position:sticky;bottom:0;background:var(--bg);padding:6px 0 10px;border-top:1px solid var(--line);margin-top:12px}
+.blank{display:inline-block;min-width:6.5em;cursor:pointer;border-radius:4px 4px 0 0;border-bottom:3px solid var(--forest);text-align:center;padding:0 6px;font-weight:700;color:var(--forest);line-height:1.4}
 :root[data-theme=dark] .blank{color:#4fd08f;border-color:#4fd08f}
+.blank.done{cursor:default}.blank.miss{color:var(--mid)}
 .blank.cur{background:color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .bank button{background:var(--sage);color:var(--ink);border-color:var(--line);padding:8px 14px;font-weight:600}
 .bank button:disabled{opacity:.35}
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.defMsg{min-height:1.6em;margin-top:10px;font-weight:600}
+.defMsg{min-height:1.6em;margin:8px 0 0;font-weight:600}
+.defMsg.bad{color:var(--bad)}.defMsg.ok{color:var(--ok)}
 </style>
 <section class="def wrap hide" id="def">
-  <h2>Dernière étape : reconstituez la définition</h2>
-  <p>Cliquez sur les mots dans l'ordre pour compléter les trous. Chaque mot bien placé du premier coup rapporte 1 point.</p>
+  <h2>Dernière étape : complétez le bilan</h2>
+  <p>Ce texte résume tout ce que le tiroir vous a appris. Cliquez sur un trou (le trou surligné est sélectionné), puis sur le mot qui convient. Un mot bien placé du premier coup rapporte 1 point ; après une erreur, un indice vous aide. Attention, certains mots sont des pièges !</p>
   <div class="sentence" id="sentence"></div>
-  <div class="bank" id="bank"></div>
-  <p class="defMsg" id="defMsg" aria-live="polite"></p>
+  <div class="sticky">
+    <p class="prog" id="prog"></p>
+    <div class="bank" id="bank"></div>
+    <p class="defMsg" id="defMsg" aria-live="polite"></p>
+  </div>
 </section>
 
 <style>
@@ -270,9 +280,14 @@ const LAB=["Apparence","Reproduction","Descendance","Génétique"];
 const VERD={same:"Même espèce",diff:"Deux espèces",limit:"Cas limite"};
 const SYM={same:"=",diff:"≠",limit:"~"};
 const DEF=[
-{t:"Une espèce peut être considérée comme une "},{w:"population"},{t:" d'individus suffisamment "},{w:"isolés"},{t:" "},{w:"génétiquement"},{t:" des autres populations. Critère pratique : ses individus sont "},{w:"interféconds"},{t:" et leur descendance est "},{w:"fertile"},{t:". Une espèce n'existe que pendant un "},{w:"laps de temps fini"},{t:" : elle apparaît par spéciation et disparaît par "},{w:"extinction"},{t:"."}
+{h:"L'apparence ne suffit pas",p:["Les deux ",{w:"pouillots",h:"Pensez aux deux petits oiseaux presque identiques que seul leur chant distingue."}," sont presque identiques et forment pourtant deux espèces. À l'inverse, une même espèce peut regrouper des individus très ",{w:"différents",h:"Un chihuahua et un dogue allemand se ressemblent-ils ?"}," : races de chiens, mâle et femelle du colvert, formes de la coccinelle arlequin."]},
+{h:"La descendance doit être fertile",p:["Deux individus de la même espèce sont ",{w:"interféconds",h:"Ils peuvent se reproduire ensemble : on dit qu'ils sont…"}," et leur descendance est ",{w:"fertile",h:"Les descendants doivent pouvoir se reproduire à leur tour."},". Le ",{w:"mulet",h:"C'est le petit d'un âne et d'une jument."},", hybride stérile de l'âne et de la jument, prouve que l'âne et le cheval sont deux espèces."]},
+{h:"L'isolement reproducteur sépare les espèces",p:["Le chant, le comportement ou l'éloignement géographique empêchent certaines populations de se reproduire entre elles : c'est l'",{w:"isolement reproducteur",h:"C'est ce qui sépare le lion et le tigre dans la nature."},"."]},
+{h:"La définition a des limites",p:["On ne peut pas tester l'interfécondité chez les espèces ",{w:"fossiles",h:"Des espèces disparues, connues seulement par leurs restes, comme Néandertal."},", ni chez les bactéries, qui n'ont pas de reproduction ",{w:"sexuée",h:"Une bactérie se divise en deux, sans partenaire : il lui manque la reproduction…"},"."]},
+{h:"La définition de l'espèce",p:["Une espèce est donc une ",{w:"population",h:"Un ensemble d'individus qui vivent au même endroit et se reproduisent entre eux."}," d'individus suffisamment isolés ",{w:"génétiquement",h:"Isolés par leurs gènes, par leur ADN."}," des autres populations. Elle n'existe que pendant un temps ",{w:"fini",h:"Le contraire d'infini."}," : elle apparaît par ",{w:"spéciation",h:"Le nom de la formation d'une nouvelle espèce."}," et disparaît par ",{w:"extinction",h:"La disparition de tous les individus d'une espèce."},"."]}
 ];
-const DISTRACT=["se ressemblent","stérile","identiques","infini","de même couleur"];
+const BL=DEF.flatMap(d=>d.p.filter(x=>typeof x!=="string"));const NB=BL.length;
+const DISTRACT={"se ressemblent":"Piège : la ressemblance n'est pas un critère (pensez aux pouillots et aux chiens).","stérile":"Piège : une descendance stérile, comme le mulet, révèle au contraire deux espèces.","identiques":"Piège : les individus d'une même espèce ne sont pas identiques (pensez aux coccinelles arlequin).","infini":"Piège : aucune espèce n'est éternelle, Néandertal a bien disparu.","asexuée":"Piège : les bactéries ont justement une reproduction asexuée ; c'est l'autre type qui leur manque.","mutation":"Les mutations créent des allèles nouveaux, mais ce n'est pas le mot attendu dans ce texte."};
 const $=id=>document.getElementById(id);
 let i=0,shown=1,score=0,team="",log=[],dIdx=0,dMiss=false,dPts=0;
 
@@ -324,34 +339,42 @@ $("answers").addEventListener("click",e=>{
 });
 $("nextBtn").addEventListener("click",()=>{i++;if(i<C.length)load();else startDef()});
 
+let filled=[],missed=[],cur=0;
 function startDef(){
-  dIdx=0;dMiss=false;dPts=0;show("def");$("defMsg").textContent="";
-  const words=DEF.filter(p=>p.w).map(p=>p.w).concat(DISTRACT).sort(()=>Math.random()-.5);
+  filled=BL.map(()=>false);missed=BL.map(()=>false);cur=0;dPts=0;show("def");msg("","");
+  const words=BL.map(b=>b.w).concat(Object.keys(DISTRACT)).sort(()=>Math.random()-.5);
   $("bank").innerHTML=words.map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join("");
   renderSentence();
 }
+function msg(t,c){const m=$("defMsg");m.textContent=t;m.className="defMsg "+c}
 function renderSentence(){
   let k=0;
-  $("sentence").innerHTML=DEF.map(p=>{if(p.t)return esc(p.t);const n=k++;
-    return `<span class="blank${n===dIdx?" cur":""}">${n<dIdx?esc(p.w):"&nbsp;"}</span>`}).join("");
+  $("sentence").innerHTML=DEF.map(d=>`<div class="para"><h4>${esc(d.h)}</h4><p>${d.p.map(x=>{if(typeof x==="string")return esc(x);const n=k++;
+    return filled[n]?`<span class="blank done${missed[n]?" miss":""}">${esc(x.w)}</span>`:`<span class="blank${n===cur?" cur":""}" role="button" tabindex="0" data-b="${n}" aria-label="Trou ${n+1}">&nbsp;</span>`}).join("")}</p></div>`).join("");
+  $("prog").textContent=`${filled.filter(Boolean).length} / ${NB} trous complétés`;
 }
+function pick(n){if(!filled[n]){cur=n;renderSentence();msg("","")}}
+$("sentence").addEventListener("click",e=>{const b=e.target.dataset.b;if(b!==undefined)pick(+b)});
+$("sentence").addEventListener("keydown",e=>{const b=e.target.dataset.b;if(b!==undefined&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+b)}});
 $("bank").addEventListener("click",e=>{
-  const w=e.target.dataset.w;if(!w)return;
-  const target=DEF.filter(p=>p.w)[dIdx].w;
-  if(w===target){
-    if(!dMiss){dPts++;score++;$("score").textContent=score}
-    e.target.disabled=true;dIdx++;dMiss=false;renderSentence();
-    $("defMsg").textContent="";
-    if(dIdx===DEF.filter(p=>p.w).length){$("defMsg").textContent=`Définition complète ! Bonus : +${dPts} points.`;setTimeout(finish,1400)}
+  const w=e.target.dataset.w;if(!w||filled[cur])return;
+  if(w===BL[cur].w){
+    if(!missed[cur]){dPts++;score++;$("score").textContent=score}
+    filled[cur]=true;e.target.disabled=true;
+    msg(missed[cur]?"Bien placé (sans point, après un indice).":"Bien placé : +1 point !","ok");
+    const next=filled.indexOf(false);
+    if(next<0){cur=-1;renderSentence();msg(`Bilan complet ! Bonus : +${dPts} point${dPts>1?"s":""}.`,"ok");setTimeout(finish,1600);return}
+    cur=filled.findIndex((f,n)=>!f&&n>cur);if(cur<0)cur=next;renderSentence();
   }else{
-    dMiss=true;const s=$("sentence");s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake");
-    $("defMsg").textContent="Ce mot ne convient pas ici, essayez encore.";
+    missed[cur]=true;const s=$("sentence");s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake");
+    const other=BL.findIndex((b,n)=>b.w===w&&!filled[n]);
+    msg((DISTRACT[w]||(other>=0?"Ce mot a sa place ailleurs dans le texte.":"Ce mot ne convient pas ici."))+" Indice : "+BL[cur].h,"bad");
   }
 });
 
 function finish(){
   show("end");
-  const max=C.length*10+DEF.filter(p=>p.w).length;
+  const max=C.length*10+NB;
   $("final").textContent=`${score} / ${max}`;
   $("endWho").textContent=team?`Binôme : ${team}`:"";
   const R={};log.forEach(r=>R[r.c]=r.r);
@@ -366,7 +389,7 @@ function finish(){
   window._weak=weak;
 }
 $("copyBtn").addEventListener("click",async()=>{
-  const max=C.length*10+DEF.filter(p=>p.w).length;
+  const max=C.length*10+NB;
   const txt=`Même espèce ? — ${team||"Binôme"} : ${score}/${max}\n`+log.map(r=>`${r.n} : ${r.v} (${r.p})`).join("\n")+`\nDéfinition : ${dPts}`+((window._weak||[]).length?`\nÀ revoir : ${window._weak.join(" ; ")}`:"");
   try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Résultat copié."}
   catch{$("copyMsg").textContent="Copie impossible ici : notez votre score."}
