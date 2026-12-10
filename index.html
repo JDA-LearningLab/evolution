@@ -31,7 +31,7 @@ p{margin:0 0 8px}.lede{color:var(--soft);max-width:70ch}
 .scen{margin-top:14px}.scgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .sc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
 .sc h3{margin:0 0 6px;font-size:16px;line-height:1.25}.sc h3 span{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px}
-.sc p{font-size:14px;margin:0 0 6px}.sc ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.sc li{margin-bottom:2px}
+.sc p{font-size:14px;margin:0 0 6px}.sc .rgl{margin:6px 0 2px;color:var(--acc)}.sc .rg{columns:2;column-gap:16px}.sc .rg b{color:var(--acc)}.sc .note{font-style:italic;color:var(--soft);margin-top:6px}.sc ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.sc li{margin-bottom:2px}
 @media(max-width:900px){.scgrid{grid-template-columns:minmax(0,1fr)}}
 .ctxgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
 .ctxfig{display:grid;gap:12px}.ctxfig figure{margin:0}.ctxfig svg{width:100%;height:auto;display:block}
@@ -118,7 +118,7 @@ a{color:var(--blue)}
   <p class="go">Simule maintenant ces hypothèses en faisant varier les paramètres et en observant l'évolution du troupeau d'éléphantes au fil des générations.</p>
 </div>
 
-<div class="card scen"><h2>Les scénarios à tester</h2><p class="lede" style="margin-bottom:10px">Pour chaque scénario, traduis les données en réglages de la simulation, lance-la, puis note tes observations sur ta fiche.</p><div class="scgrid"><article class="sc"><h3><span>Scénario 1</span> La savane sans braconniers</h3><p>Un troupeau d’éléphantes vit dans la savane, sans braconniers. Les éléphantes sans défenses y sont désavantagées.</p><ul><li>Troupeau de départ : <b>200 éléphantes</b>, dont <b>18 %</b> sans défenses.</li><li>Morts dues au hasard (sécheresse, maladie) : environ <b>1 éléphante sur 10</b> à chaque génération.</li><li>Risque supplémentaire de mourir pour une éléphante sans défenses : environ <b>2 sur 10</b> à chaque génération.</li><li>Durée : <b>15 générations</b>.</li></ul></article><article class="sc"><h3><span>Scénario 2</span> Gorongosa pendant la guerre</h3><p>Pendant la guerre, les braconniers tuent les éléphantes qui ont des défenses pour vendre leur ivoire.</p><ul><li>Troupeau de départ : <b>200 éléphantes</b>, dont <b>18 %</b> sans défenses (comme avant la guerre).</li><li>Braconnage : environ <b>6 éléphantes avec défenses sur 10</b> tuées à chaque génération.</li><li>Morts dues au hasard : environ <b>1 éléphante sur 10</b> à chaque génération.</li><li>L’avantage des défenses dans la nature est très faible par rapport au braconnage : <b>on ne le prend pas en compte</b>.</li><li>Durée de la guerre : environ <b>2 générations</b>. Lance la simulation plusieurs fois.</li></ul></article><article class="sc"><h3><span>Scénario 3</span> Le braconnage crée-t-il le caractère ?</h3><p>On veut savoir si le braconnage peut, à lui seul, faire apparaître des éléphantes sans défenses.</p><ul><li>Troupeau de départ : <b>200 éléphantes</b>, <b>toutes avec défenses</b>.</li><li>Braconnage : environ <b>4 éléphantes avec défenses sur 10</b> tuées à chaque génération.</li><li>Morts dues au hasard : environ <b>1 sur 10</b>. Pas d’avantage des défenses pris en compte.</li><li>Durée : <b>10 générations</b>.</li></ul></article><article class="sc"><h3><span>Scénario 4</span> Des éléphantes protégées dans des parcs</h3><p>Après la guerre, des survivantes sont installées dans des parcs protégés de tailles différentes. On suppose que les défenses n’y donnent ni avantage ni désavantage : seul le hasard agit.</p><ul><li>Petit parc : <b>20 éléphantes</b>. Grand parc : <b>400 éléphantes</b>. Au départ, <b>la moitié</b> n’ont pas de défenses.</li><li>Aucun braconnage, <b>aucun avantage</b> des défenses.</li><li>Morts dues au hasard (sécheresses, maladies) : environ <b>4 éléphantes sur 10</b> à chaque génération.</li><li>Durée : <b>20 générations</b>. Pour chaque parc, clique sur « Effacer les courbes », puis sur « 10 essais d’un coup ».</li></ul></article></div></div>
+<div class="card scen"><h2>Les scénarios à tester</h2><p class="lede" style="margin-bottom:10px">Pour chaque scénario, règle la simulation avec les valeurs indiquées, lance-la, puis note tes observations sur ta fiche.</p><div class="scgrid"><article class="sc"><h3><span>Scénario 1</span> La savane sans braconniers</h3><p>Un troupeau d’éléphantes vit dans la savane, sans braconniers. Les éléphantes sans défenses y sont désavantagées.</p><ul class="rg"><li>Éléphantes au départ : <b>200</b></li><li>Sans défenses au départ : <b>18 %</b></li><li>Braconnage : <b>0 %</b></li><li>Mortalité due au hasard : <b>10 %</b></li><li>Avantage des défenses dans la nature : <b>20 %</b></li><li>Générations : <b>15</b></li></ul></article><article class="sc"><h3><span>Scénario 2</span> Gorongosa pendant la guerre</h3><p>Pendant la guerre, les braconniers tuent les éléphantes qui ont des défenses pour vendre leur ivoire. L’avantage des défenses dans la nature, très faible par rapport au braconnage, n’est pas pris en compte. Lance la simulation plusieurs fois.</p><ul class="rg"><li>Éléphantes au départ : <b>200</b></li><li>Sans défenses au départ : <b>18 %</b></li><li>Braconnage : <b>60 %</b></li><li>Mortalité due au hasard : <b>10 %</b></li><li>Avantage des défenses dans la nature : <b>0 %</b></li><li>Générations : <b>2</b></li></ul></article><article class="sc"><h3><span>Scénario 3</span> Le braconnage crée-t-il le caractère ?</h3><p>On veut savoir si le braconnage peut, à lui seul, faire apparaître des éléphantes sans défenses. Au départ, toutes les éléphantes ont des défenses.</p><ul class="rg"><li>Éléphantes au départ : <b>200</b></li><li>Sans défenses au départ : <b>0 %</b></li><li>Braconnage : <b>40 %</b></li><li>Mortalité due au hasard : <b>10 %</b></li><li>Avantage des défenses dans la nature : <b>0 %</b></li><li>Générations : <b>10</b></li></ul><p class="note">Les braconniers tuent bien des éléphantes à chaque génération : regarde le tableau « Résultats de l’essai en cours » (colonnes « Tuées par les braconniers » et « Naissances »).</p></article><article class="sc"><h3><span>Scénario 4</span> Des éléphantes protégées dans des parcs</h3><p>Après la guerre, des survivantes sont installées dans des parcs protégés, sans braconniers. On suppose que les défenses n’y donnent ni avantage ni désavantage : seul le hasard agit. Pour chaque parc, clique sur « Effacer les courbes », puis sur « 10 essais d’un coup ».</p><p class="rgl"><b>Petit parc</b></p><ul class="rg"><li>Éléphantes au départ : <b>20</b></li><li>Sans défenses au départ : <b>50 %</b></li><li>Braconnage : <b>0 %</b></li><li>Mortalité due au hasard : <b>40 %</b></li><li>Avantage des défenses dans la nature : <b>0 %</b></li><li>Générations : <b>20</b></li></ul><p class="rgl"><b>Grand parc</b></p><ul class="rg"><li>Éléphantes au départ : <b>400</b></li><li>Sans défenses au départ : <b>50 %</b></li><li>Braconnage : <b>0 %</b></li><li>Mortalité due au hasard : <b>40 %</b></li><li>Avantage des défenses dans la nature : <b>0 %</b></li><li>Générations : <b>20</b></li></ul></article></div></div>
 
 <div class="top">
   <div class="sav" id="sav">
@@ -197,7 +197,7 @@ a{color:var(--blue)}
 <div class="band" style="padding-top:0"><div class="wrap row2">
   <div class="card">
     <h2>Résultats de l'essai en cours</h2>
-    <div class="tbl scroll"><table><thead><tr><th>Génération</th><th>Effectif</th><th>Avec défenses</th><th>Sans défenses</th><th>% sans défenses</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="tbl scroll"><table><thead><tr><th>Génération</th><th>Effectif</th><th>Avec défenses</th><th>Sans défenses</th><th>% sans défenses</th><th>Tuées par les braconniers</th><th>Autres morts</th><th>Naissances</th></tr></thead><tbody id="tb"></tbody></table></div>
   </div>
   <div class="card">
     <h2>Comment fonctionne le modèle ?</h2>
@@ -283,7 +283,7 @@ async function step(anim){
   await sleep(1600);
  }
  pop=surv;const babies=births(surv,K,anim?performance.now():0);pop=pop.concat(babies);
- gen++;cur().h.push(rec());refresh();
+ gen++;cur().h.push(Object.assign(rec(),{kb:dead.filter(e=>e.cause==='b').length,ko:dead.filter(e=>e.cause!=='b').length,nb:babies.length}));refresh();
  if(anim)await sleep(500);
  const m=status();if(m){$('msg').textContent=m;}
  return pop.length>0;
@@ -299,7 +299,7 @@ async function run(){
 async function oneStep(){if(busy)return;lock(true);if(!pop.length)newPop();await step(!$('fast').checked);lock(false);}
 function ten(){
  if(busy)return;
- for(let k=0;k<10;k++){newPop();while(gen<val('G')){const p=P(),K=cur().h[0].n,{surv}=kill(p);pop=surv.concat(births(surv,K,0));gen++;cur().h.push(rec());if(!pop.length)break;}}
+ for(let k=0;k<10;k++){newPop();while(gen<val('G')){const p=P(),K=cur().h[0].n,{dead,surv}=kill(p),bb=births(surv,K,0);pop=surv.concat(bb);gen++;cur().h.push(Object.assign(rec(),{kb:dead.filter(e=>e.cause==='b').length,ko:dead.filter(e=>e.cause!=='b').length,nb:bb.length}));if(!pop.length)break;}}
  pop.forEach(e=>{e.born=0;e.die=0;});
  $('msg').textContent='10 essais terminés : compare les courbes.';refresh();
 }
@@ -398,7 +398,7 @@ const roC=new ResizeObserver(drawCharts);roC.observe($('c1'));
 function refresh(){
  const r=rec();$('hG').textContent=gen;$('hN').textContent=r.n;$('hP').textContent=Math.round(r.pc)+' %';
  $('runs').innerHTML=runs.map((x,i)=>`<span class="${i===runs.length-1?'cur':''}"><span class="dot" style="background:${x.col}"></span>${x.label}</span>`).join('');
- $('tb').innerHTML=cur()?cur().h.map(d=>`<tr><td>${d.g}</td><td>${d.n}</td><td>${d.a}</td><td>${d.s}</td><td>${d.pc.toFixed(1).replace('.',',')} %</td></tr>`).join(''):'';
+ $('tb').innerHTML=cur()?cur().h.map(d=>`<tr><td>${d.g}</td><td>${d.n}</td><td>${d.a}</td><td>${d.s}</td><td>${d.pc.toFixed(1).replace('.',',')} %</td><td>${d.kb??'–'}</td><td>${d.ko??'–'}</td><td>${d.nb??'–'}</td></tr>`).join(''):'';
  drawCharts();
 }
 
