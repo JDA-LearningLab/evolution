@@ -78,6 +78,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .tag{background:var(--card);border:1.5px solid var(--line);border-radius:6px 26px 6px 6px;padding:18px 18px 16px 30px;position:relative;box-shadow:0 6px 0 -2px var(--line);min-height:120px}
 .tag::before{content:"";position:absolute;left:11px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--soft)}
 .tag h3{font-size:clamp(18px,2.6vw,24px)}
+.ph{margin:0 0 12px;border-radius:4px 18px 4px 4px;overflow:hidden;background:var(--sage);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.fit img{object-fit:contain;background:#fff;padding:6px}
+.cred{font-size:13px;color:var(--soft);margin:8px 0 0}
+.cred a{color:inherit}
 .tag em{display:block;color:var(--soft);margin-top:4px;font-size:15px}
 .stamp{width:clamp(64px,11vw,92px);aspect-ratio:1;border-radius:50%;border:4px dashed var(--forest);display:grid;place-items:center;font:800 clamp(30px,5vw,44px) Bitter,serif;color:var(--forest);background:var(--card);transition:transform .35s}
 :root[data-theme=dark] .stamp{border-color:#4fd08f;color:#4fd08f}
@@ -89,9 +94,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
   <div class="dots" id="dots"></div>
   <p id="caseNum" style="margin:0 0 6px;color:var(--soft);font-weight:600"></p>
   <div class="drawer">
-    <div class="tag"><h3 id="aName"></h3><em id="aLat"></em></div>
+    <div class="tag"><figure class="ph" id="aPh"><img id="aImg" alt=""></figure><h3 id="aName"></h3><em id="aLat"></em><p class="cred" id="aCred"></p></div>
     <div class="stamp" id="stamp">?</div>
-    <div class="tag"><h3 id="bName"></h3><em id="bLat"></em></div>
+    <div class="tag"><figure class="ph" id="bPh"><img id="bImg" alt=""></figure><h3 id="bName"></h3><em id="bLat"></em><p class="cred" id="bCred"></p></div>
   </div>
 
 <style>
@@ -185,6 +190,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
     <button class="ghost" id="againBtn">Rejouer</button>
   </div>
   <p id="copyMsg" style="color:var(--soft)"></p>
+  <details style="margin-top:20px;color:var(--soft);font-size:14px"><summary>Crédits des photos (Wikimedia Commons, licences libres)</summary><ul id="credits"></ul></details>
 </section>
 </main>
 
@@ -215,7 +221,7 @@ le:"Des allèles différents donnent des individus variés au sein d'une même e
 cl:["Deux grands félins : pelage fauve uni pour l'un, rayé pour l'autre.","Dans la nature, ils ne se rencontrent presque jamais et se comportent différemment : le lion vit en groupe, le tigre est solitaire.","En captivité, ils peuvent donner un « ligre » : les mâles sont stériles, les femelles parfois fertiles.","Leurs lignées évoluent séparément depuis plusieurs millions d'années."],
 ex:"Lion et tigre sont isolés dans la nature (milieux et comportements différents) et leurs hybrides de zoo sont peu fertiles : ce sont deux espèces.",
 le:"L'isolement reproducteur peut être géographique ou comportemental."},
-{a:["Humain né au Groenland","Homo sapiens"],b:["Humaine née au Kenya","Homo sapiens"],ans:"same",half:[],
+{a:["Humain né au Groenland","Homo sapiens (carte du lieu de naissance)"],b:["Humaine née au Kenya","Homo sapiens (carte du lieu de naissance)"],ans:"same",half:[],
 cl:["Couleur de peau, taille, forme du visage différentes.","Des couples se forment entre personnes de toutes origines.","Leurs enfants sont fertiles.","Deux humains pris au hasard partagent environ 99,9 % de leur ADN : la diversité génétique humaine est plus faible que celle des chimpanzés."],
 ex:"Tous les humains actuels appartiennent à une seule espèce, Homo sapiens. Les différences visibles ne reflètent qu'une très petite partie du génome.",
 le:"Il n'existe qu'une seule espèce humaine actuelle."},
@@ -227,11 +233,12 @@ le:"L'interfécondité est un critère pratique, mais pas absolu : ce qui compte
 cl:["Deux bâtonnets microscopiques d'apparence identique.","Pas de reproduction sexuée : une bactérie se divise en deux.","Chaque bactérie donne deux bactéries identiques à elle, aux mutations près.","Les bactéries échangent parfois des morceaux d'ADN, même avec des bactéries d'autres espèces."],
 ex:"Sans reproduction sexuée, on ne peut pas parler d'interfécondité : les scientifiques classent les bactéries selon leurs ressemblances génétiques. Elles sont classées dans la même espèce, mais la définition habituelle ne s'applique pas.",
 le:"Le critère d'interfécondité ne s'applique pas aux êtres vivants sans reproduction sexuée."},
-{a:["Humain actuel","Homo sapiens"],b:["Homme de Néandertal","Homo neanderthalensis"],ans:"limit",half:["same","diff"],
+{a:["Humain actuel","Homo sapiens (crâne de Cro-Magnon)"],b:["Homme de Néandertal","Homo neanderthalensis (crâne de La Chapelle-aux-Saints)"],ans:"limit",half:["same","diff"],
 cl:["Néandertal était plus trapu, avec un bourrelet au-dessus des yeux et un grand volume crânien.","Impossible à tester : Néandertal a disparu il y a environ 40 000 ans.","Les humains actuels non africains portent environ 2 % d'ADN néandertalien : des enfants sont nés et ont eu une descendance.","Les deux lignées ont évolué séparément pendant plusieurs centaines de milliers d'années."],
 ex:"Pour une espèce disparue, on ne peut pas tester l'interfécondité. L'ADN montre pourtant des croisements féconds. Les scientifiques en débattent : la plupart en font deux espèces, d'autres une seule.",
 le:"Une espèce n'existe que pendant un laps de temps fini ; pour les fossiles, la définition est difficile à appliquer."}
 ];
+const PH=[[{"src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Chihuahua_dog_portrait.jpg", "page": "https://commons.wikimedia.org/wiki/File:Chihuahua_dog_portrait.jpg", "by": "tanakawho", "lic": "CC BY 2.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Dane-fawn1.jpg/960px-Dane-fawn1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Dane-fawn1.jpg", "by": "Canarian", "lic": "CC BY-SA 4.0", "fit": 0}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/The_donkey_portrait_%2849679540238%29.jpg/960px-The_donkey_portrait_%2849679540238%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:The_donkey_portrait_(49679540238).jpg", "by": "Pedro Ribeiro Simões", "lic": "CC BY 2.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/White_horse_portrait.jpg/960px-White_horse_portrait.jpg", "page": "https://commons.wikimedia.org/wiki/File:White_horse_portrait.jpg", "by": "Saffron Blaze", "lic": "CC BY-SA 3.0", "fit": 0}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Mallard_drake_%28anas_platyrhynchos%29.JPG/960px-Mallard_drake_%28anas_platyrhynchos%29.JPG", "page": "https://commons.wikimedia.org/wiki/File:Mallard_drake_(anas_platyrhynchos).JPG", "by": "Charles J. Sharp", "lic": "CC BY-SA 3.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Anas_platyrhynchos_female_JdP_2013-04-27_t193625.jpg/960px-Anas_platyrhynchos_female_JdP_2013-04-27_t193625.jpg", "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_female_JdP_2013-04-27_t193625.jpg", "by": "Marie-Lan Nguyen", "lic": "CC BY 2.5", "fit": 0}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Common_Chiffchaff_2025_04_04_01.jpg/960px-Common_Chiffchaff_2025_04_04_01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Common_Chiffchaff_2025_04_04_01.jpg", "by": "Alexis Lours", "lic": "CC BY 4.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Phylloscopus_trochilus_-_Willow_Warbler%2C_Adana_2017-01-15_05-1.jpg/960px-Phylloscopus_trochilus_-_Willow_Warbler%2C_Adana_2017-01-15_05-1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Phylloscopus_trochilus_-_Willow_Warbler,_Adana_2017-01-15_05-1.jpg", "by": "Zeynel Cebeci", "lic": "CC BY-SA 4.0", "fit": 0}], [{"src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Harmonia_axyridis_var._succinea_-_Flickr_-_gailhampshire.jpg", "page": "https://commons.wikimedia.org/wiki/File:Harmonia_axyridis_var._succinea_-_Flickr_-_gailhampshire.jpg", "by": "gailhampshire", "lic": "CC BY 2.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Harmonia_axyridis_conspicua_-_Flickr_-_gailhampshire.jpg/960px-Harmonia_axyridis_conspicua_-_Flickr_-_gailhampshire.jpg", "page": "https://commons.wikimedia.org/wiki/File:Harmonia_axyridis_conspicua_-_Flickr_-_gailhampshire.jpg", "by": "gailhampshire", "lic": "CC BY 2.0", "fit": 0}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Lion_%28Panthera_leo%29_male_6y.jpg/960px-Lion_%28Panthera_leo%29_male_6y.jpg", "page": "https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo)_male_6y.jpg", "by": "Charles J. Sharp", "lic": "CC BY-SA 4.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg/960px-Bengal_tiger_%28Panthera_tigris_tigris%29_female_3.jpg", "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3.jpg", "by": "Charles J. Sharp", "lic": "CC BY-SA 4.0", "fit": 0}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Greenland_%28orthographic_projection%29.svg/960px-Greenland_%28orthographic_projection%29.svg.png", "page": "https://commons.wikimedia.org/wiki/File:Greenland_(orthographic_projection).svg", "by": "Connormah", "lic": "CC BY-SA 3.0", "fit": 1}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Kenya_%28orthographic_projection%29.svg/960px-Kenya_%28orthographic_projection%29.svg.png", "page": "https://commons.wikimedia.org/wiki/File:Kenya_(orthographic_projection).svg", "by": "Mandingoesque", "lic": "CC BY-SA 3.0", "fit": 1}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Grizzly_bear_-_Ursus_arctos_horribilis.jpg/960px-Grizzly_bear_-_Ursus_arctos_horribilis.jpg", "page": "https://commons.wikimedia.org/wiki/File:Grizzly_bear_-_Ursus_arctos_horribilis.jpg", "by": "MrPanyGoff", "lic": "CC BY-SA 3.0", "fit": 0}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Polar_Bear_AdF.jpg/960px-Polar_Bear_AdF.jpg", "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg", "by": "Arturo de Frias Marques", "lic": "CC BY-SA 4.0", "fit": 0}], [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/E_coli_at_10000x%2C_original.jpg/960px-E_coli_at_10000x%2C_original.jpg", "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg", "by": "Eric Erbe, Christopher Pooley (USDA)", "lic": "Domaine public", "fit": 0}, {"src": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Escherichia_coli_electron_microscopy.jpg", "page": "https://commons.wikimedia.org/wiki/File:Escherichia_coli_electron_microscopy.jpg", "by": "Janice Haney Carr (CDC)", "lic": "Domaine public", "fit": 0}], [{"src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Cro-Magnon-male-skull.png", "page": "https://commons.wikimedia.org/wiki/File:Cro-Magnon-male-skull.png", "by": "auteur inconnu", "lic": "Domaine public", "fit": 1}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Homo_sapiens_neanderthalensis.jpg/960px-Homo_sapiens_neanderthalensis.jpg", "page": "https://commons.wikimedia.org/wiki/File:Homo_sapiens_neanderthalensis.jpg", "by": "Luna04", "lic": "CC BY 2.5", "fit": 1}]];
 const LAB=["Apparence","Reproduction","Descendance","Génétique"];
 const VERD={same:"Même espèce",diff:"Deux espèces",limit:"Cas limite"};
 const SYM={same:"=",diff:"≠",limit:"~"};
@@ -255,6 +262,8 @@ function load(){
   $("caseNum").textContent=`Paire ${i+1} sur ${C.length}`;
   $("aName").textContent=c.a[0];$("bName").textContent=c.b[0];
   $("aLat").textContent=c.a[1];$("bLat").textContent=c.b[1];
+  ["a","b"].forEach((x,k)=>{const p=PH[i][k],im=$(x+"Img"),fg=$(x+"Ph");fg.classList.remove("hide");fg.classList.toggle("fit",!!p.fit);im.alt=c[x][0];im.onerror=()=>fg.classList.add("hide");im.src=p.src;
+    $(x+"Cred").innerHTML=`Photo : <a href="${p.page}" target="_blank" rel="noopener">${esc(p.by)}</a>, ${esc(p.lic)}, Wikimedia Commons`;});
   const st=$("stamp");st.className="stamp";st.textContent="?";
   $("fb").classList.add("hide");
   for(const b of $("answers").querySelectorAll("button")){b.disabled=false;b.classList.remove("pick")}
@@ -327,6 +336,7 @@ $("copyBtn").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Résultat copié."}
   catch{$("copyMsg").textContent="Copie impossible ici : notez votre score."}
 });
+$("credits").innerHTML=PH.flat().map(p=>`<li><a href="${p.page}" target="_blank" rel="noopener" style="color:inherit">${esc(decodeURIComponent(p.page.split("File:")[1]).replace(/_/g," "))}</a> — ${esc(p.by)}, ${esc(p.lic)}</li>`).join("");
 $("againBtn").addEventListener("click",()=>show("intro"));
 }
 </script>
