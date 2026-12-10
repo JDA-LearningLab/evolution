@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </style>
 <header class="top"><div class="wrap">
   <h1>Même espèce <span>?</span></h1>
-  <div class="meta"><span class="pill" id="who">Binôme</span><span class="pill">Score : <b id="score">0</b></span></div>
+  <div class="meta"><span class="pill">Score : <b id="score">0</b></span></div>
 </div></header>
 
 <style>
@@ -63,7 +63,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
     <li>À la fin, complétez le texte bilan sur la notion d'espèce.</li>
   </ul>
   <form class="field" id="startForm">
-    <input id="team" maxlength="60" required placeholder="Prénom et nom des deux élèves du binôme" aria-label="Prénom et nom des deux élèves du binôme">
     <button class="go" type="submit">Ouvrir le tiroir</button>
   </form>
 </section>
@@ -293,7 +292,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function show(id){for(const s of["intro","game","def","end"])$(s).classList.toggle("hide",s!==id);window.scrollTo(0,0)}
 function pot(){return 10-2*(shown-1)}
 
-$("startForm").addEventListener("submit",e=>{e.preventDefault();team=$("team").value.trim();$("who").textContent=team||"Binôme";start()});
+$("startForm").addEventListener("submit",e=>{e.preventDefault();start()});
 function start(){i=0;score=0;log=[];$("score").textContent=0;show("game");load()}
 
 function load(){
@@ -388,7 +387,7 @@ function finish(){
 }
 $("copyBtn").addEventListener("click",async()=>{
   const max=C.length*10+NB;
-  const txt=`Même espèce ? — ${team||"Binôme"} : ${score}/${max}\n`+log.map(r=>`${r.n} : ${r.v} (${r.p})`).join("\n")+`\nDéfinition : ${dPts}`+((window._weak||[]).length?`\nÀ revoir : ${window._weak.join(" ; ")}`:"");
+  const txt=`Même espèce ? — score : ${score}/${max}\n`+log.map(r=>`${r.n} : ${r.v} (${r.p})`).join("\n")+`\nDéfinition : ${dPts}`+((window._weak||[]).length?`\nÀ revoir : ${window._weak.join(" ; ")}`:"");
   try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Résultat copié."}
   catch{$("copyMsg").textContent="Copie impossible ici : notez votre score."}
 });
